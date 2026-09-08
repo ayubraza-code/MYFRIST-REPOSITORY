@@ -1,0 +1,13 @@
+Ldap server 
+
+you need to set the FQDN hostname on the machine and alisa with ipa-server
+
+then you need to install the following packages
+
+# yum install ipa-server bind-dyndb-ldap ipa-server-dns
+
+now you can configure the ldap
+
+# ipa-server-install then it wil prompt you for do you want to configure intergrated DNS
+(BIND) ? [no]: yes fir bind configuration and put the domain directory password and admin password
+

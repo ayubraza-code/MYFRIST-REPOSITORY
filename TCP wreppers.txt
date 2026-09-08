@@ -1,0 +1,25 @@
+TCP wrepose 
+======================
+
+tcp-wreppes 
+
+/usr/lib/libwreppes.a 
+
+# strings : to read the any binary file 
+# strings -f /usr/bin/sshd | grep -i hosts_acess 
+
+/etc/host.allow and deny : configuration of tcp wreppes
+
+open the hosts.deny configuration file and and deny the particular service like sshd and IP address 
+
+# sshd:	192.168.217.1
+
+vi /etc/host.allow
+
+/usr/bin/sshd : 192.168.0.11, 192.168.1.1
+
+
+
+
+
+

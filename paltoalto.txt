@@ -1,0 +1,49 @@
+initial access to system
+cli/gui/api
+managment access /mgmt interface
+
+you can access the paltoalto through GUI by through browser http://192.168.1.1/24
+
+username : admin
+password : admin
+
+mgmt ip address: 192.168.1.1/24
+
+through the cli mode you configure like this 
+
+#configure
+#set deviceconfig system ip-address 
+#commit
+
+Built in Roles
+
+super user - everyting 
+super user read only that he ready only configure file.
+Device admin - network setting /device related : he can do the network setting of device and there is also read only device admin
+
+vsysadmin : he can manage the virtual firewall 
+
+there is 6 rules in paltoalto but you can also create the other rules as per your equirement.
+
+Candidate config 
+any changes make on firewall called candidate config until unless you commit it and if you want save the running configuration you have to commit 
+
+Granular commit - specific page/network settings
+
+if you have multiple police and if you want to make change on particular police and it will effect on that policy that called granular commit
+
+configuration 
+
+Transction lock
+config lock
+commit lock-unlocks when commit is hit
+
+
+configuration Mgmt
+
+save
+export
+load
+import
+
+

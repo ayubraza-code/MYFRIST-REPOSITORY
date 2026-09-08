@@ -1,0 +1,19 @@
+  #nmcli connection add con-name team0 type team ifname team0 config '{"runner": {"name":"roundrobin"}}'
+
+configure the teaming in RHEL7
+
+# nmcli connection add con-name team0-slave0 type-team0 ifname ens33 master team0
+
+Congfigure the slave connection for two interface.
+
+# nmcli connection modify team0 ipv4.address 192.168.43.141/24 ipv4.method manual connection.autoconnect yes
+
+Assigned the ip address to team interface
+
+# nmcli connection up team0 : up the connection.
+# nmcli connection up team0-slave0
+# nmcli connection up team0-slave1 
+
+# teamdctl team0 state : it will give output of information about the teaming status 
+
+# nmcli connection down team0-slave1 : down the connection

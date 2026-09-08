@@ -1,0 +1,103 @@
+  Package Manager
+
+Red Hat Package Manager ( RPM)
+
+# mount /dev/cdrom /mnt : to mount source media 
+# cd /mnt : to enter the mount directory 
+# ls - l : to view the content of mounting file.
+
+# cd Packages
+# ls -l : to view the content of Packages 
+
+# rpm -q telnet : to view the particular installed packages 
+# rpm -qa : to view the all  installed package 
+# rpm -ivh telnet : to install he particular package
+# rpm -ev  P name : remove the particular packages
+# rpm - Uvh P name : to update the particular packages
+# rpm -qR P name : to check the dependency of particular packages
+# rpm -fvh P name : to check the latest release of packages
+# rpm - qi : to check the version of packages
+# rpm -ql : to check the file of installed packages
+
+# rpm - qf P Name : to check the packages from particular configuration file.
+
+#rpm -qd : P name :to view the  document of package 
+
+# rpm -qc P Name: to check the configuration file of package.
+
+# rpm -ivh --allfiles and p name: to install the package with fresh file.
+
+#rpm -qa --last : to check lasted installed packaged 
+
+#rpm -qa --last | grep 'Fri 14 Dec 2018'
+nc-1.84-22.el6.x86_64                         Fri 14 Dec 2018 09:00:53 AM PST
+
+
+
+
+
+
+
+
+
+
+Yum : Yello Dog Updater Modifier 
+
+# rpm -ivh createrepo  : Before install the create repo need to install the these two depencies 
+# rpm -ivh python 
+# rpm -ivh deltagram 
+lk
+
+
+
+# cp -rv /dev/media/RHEL6 disck  /var/ftp : 
+# install the createrepo, python, deltagram packages
+# vi /etc/yum.repes.d
+[123]
+Name= Server
+Basecure= file:///var/ftp 
+gpgcheck=0 
+Enable=1 
+
+before run this following command you install install the createrepo package through rpm or yum.
+
+# createrepo -v -g /var/ftp : to create the indexing
+# l s -l /var/ftp | grep 
+# cd /var/ftp/repodata 
+
+client end 
+
+# install the ftp package 
+# create the repo file in yum.repo
+
+set all parameters
+[repo]
+name=clinet repo
+baseurl=ftp:///192.168.0.5/pub/server 
+gpgcheck=0
+enabled=1
+wq! saved and exsit.
+
+
+
+# yum clean all : clear all the cash respolist
+# yum repolist : to view the all repolist
+# yum list all : to view the all repolist 
+# yum install httd* 
+# yum update P name :
+# yum remov P name :
+# yum search P name:
+# yum info P name:
+
+Note : if you want to download the third party software from internet and install that through rpm and run the yum replist 
+for indexing 
+
+# firewall-cmd --get-default-zone
+# firewall-cmd --set-default-zone
+
+# firewall-cmd --add-service=httpd --permanent 
+# firewall-cmd --add-port=8081/tcp --permanent
+
+/user/lib/firewalld/services : you get all details of service of xml files
+
+

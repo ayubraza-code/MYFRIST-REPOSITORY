@@ -1,0 +1,17 @@
+# find : to search the file and directory
+# find / : find complete directory 
+# find -name ayub : to find the particular file
+# find / -size 5k 5m : to search the size of file
+# find / -atime 2 : to searh the file on particular date 
+# find / -atime 2 | less : to search the particular file into the last date
+# find / -v 
+# 10 yy : to copy the particual line 
+# more pat : to view the file line by line 
+# less pat : to view the file from botton 
+# head -15 : file name to view the particular line
+# head -15 : it is showes only 15 line
+# trail  -10 file name : it's show the last line 
+# chattr +i file name or folder name 
+
+# 
+

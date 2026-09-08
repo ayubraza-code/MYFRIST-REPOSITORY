@@ -1,0 +1,42 @@
+# multipath 
+# you have to configure the multipath then you need to add the multiple lan card in your vm configure the ip address throug dhcp 
+
+you need to install the device-mapper-multipath
+
+# yum install -y device-mapper-multipath
+# mpathconf --user_friendly_name n : to create the multipath configurtion file /etc/multipath.conf
+
+# load the moudels # modprobe dm-multipath in redhat 6 
+# modprobe dm_multipath in redhat 7
+
+# restart the service in redhat 6 service multipath restart 
+# systemctl restart multipath in redhat 7
+# multipath -ll : to check the multipath
+
+then you to configuration flie /etc/multipat.conf
+and uncomment the default path and last line would be user_friendly_name yes
+
+# system restart multipathd
+# multipath -ll : to check the multipath status with different name
+
+and you if you want to blacklist the local disc you can enable the black list and change with user_friendly_name no to avoid the different name if you want to visable your lun by name like data and orcal 
+
+
+	}
+	multipath {
+	wwid 	3646465465465465456
+	alias	data
+	
+	}
+}
+
+}
+	multipath {
+	wwid 	3646465465465465456
+	alias	oracal
+	
+	}
+}
+
+ 
+:wq! saved and exist 

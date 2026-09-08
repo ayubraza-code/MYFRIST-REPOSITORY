@@ -1,0 +1,41 @@
+SSHd
+
+Secure shell 
+port 22 
+Package : openssh
+Service : sshd
+
+ =================================
+
+service iptable stop
+setinforce 0
+
+These two are fiewall serivce and it should stop
+
+# service sshd status: to check the service status of sshd
+# service sshd restart : to restart the service of ssh
+# service iptables status : to check the firewall status
+# getenforce : to check the status of selinux 
+# setenforce 0 : disable the selinux security
+# ssh 192.168.0.12 : to access the server remotely 
+# ssh ayub@192.168.0.13 : to access the server with partitcular user.
+# ssh-keygen : to generateser the key for particular user
+# (root/.ssh/id_ras): location of generated key
+# overwite : Yes/ No
+# Eanter the passphrase : password 
+# scp id_rsa.pub ravi@localhost:~ravi 
+
+# ssh -i /root/.ssh/id_ras ravi -l 192.168.0.5 : to login with prvite key 
+
+# ssh-copy-id -i /root/.ssh/id_rsa.pub root@192.168.1.112:/root/id_rsa.pub: to copy the key particular user
+# vi /etc/ssh/sshd_config : to change the port in configuration file
+
+ #scp/root/.ssh/id_ras.pub 192.168.0.12:/root/.ssh/authorized_keys
+# ssh 192.168.0.19 -p 555 : to access the remote system with port 
+
+
+Check Available SSH Keys on Your Computer
+To check all available SSH keys on your computer, run the following command on your terminal:
+
+for key in ~/.ssh/id_*; do ssh-keygen -l -f "${key}"; done | uniq
+

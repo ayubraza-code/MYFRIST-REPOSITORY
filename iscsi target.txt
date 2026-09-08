@@ -1,0 +1,86 @@
+Iscsci target 
+
+# yum install targetcli 
+
+# systemctl start target.service 
+# systemctl enable target
+
+# pv -a -o +dev_size : to check the all physical device size
+
+# pvcreate /dev/sdb /dev/sdc : to create the pv 
+
+# vgcreate iscsivg /dev/sdc; lvcreate -l100%FREE -n iscsilv iscsivg : to create vg along wit lv
+
+# targetcli 
+
+# /> ls : it will dispaly all the iscsi list 
+
+# cd backstores
+
+# cd block
+
+# create LUN00 /dev/sdb
+# cretate LUN01 /dev/iscsivg/iscsilv
+
+# create iqn.2018-12.com.itbrains:server
+
+# />iscsi >ls
+iqn.2018-12.com.itbrains:server
+tpg1
+acl
+luns
+portals
+0- 0.0.0.0:3260
+
+# cd iqn.2018-12.com.itbrains:server/tpg1/acl
+
+# create iqn.2018-12.com.itbrains:client 
+
+# cd luns
+
+# luns> create /backstore/block/LUN00
+# luns> create /backstore/block/LUN01
+
+after creating these configuration go to home page />
+
+# saveconfig or exit and it will save the configuration 
+
+=============================
+
+Now client end you install following package 
+
+# yum install iscsi initiator-utils
+
+# cat /etc/iscsi/initiatorname.iscsi 
+inititatorName=iqn.1994-05-.com.redhat:177d3c5579d1
+
+now edit this configuration with client 
+inititatorName=iqn.2018-12.com.itbrains:client
+save and exit
+
+on the server end you need do following things
+
+1. start and enable initiator service
+
+systemctl restart iscsid
+systemctl restart iscsi
+
+systemctl enable iscsid
+systemctl enable iscsi
+
+2. Add initiator name in configuration file
+
+vim /etc/iscsi/initiator.iscsi
+inititatorName=iqn.2018-12.com.itbrains:client
+
+3. Discover the iscsi target with defualt port 3260
+
+iscsiadm -m discovery -t st -p 192.168.0.5:3260
+
+4. Login in iscsi target server to access the LUN
+
+iscsiadm -m node -T iqn.2018-12.com.itbrains:server -p 192.168.0.5:3260 -l 
+
+iscsiadm -m node -T iqn.2018-12.com.itbrains:server -p 192.168.0.5:3260 -u 
+
+

@@ -1,0 +1,18 @@
+Add the Kubernetes Repository
+
+install the curl and https transport package
+$ sudo apt-get update && sudo apt-get install -y apt-transport-https curl
+
+verifying the signrature of the repository
+$ curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+setup 
+Add the repository url to the file /etc/sources.list.d/kubernetes.list
+$ cat <<EOF | sudo tee /etc/apt/sources.list.d/kubernetes.list
+deb https://apt.kubernetes.io/ kubernetes-xenial main
+EOF
+
+installing the kubeadm kubectl kubelet and docker
+
+$ sudo apt-get update
+
+

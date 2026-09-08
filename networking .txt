@@ -1,0 +1,72 @@
+Networking 
+
+type of IP 
+
+static
+dhcp 
+
+# ifconfig : to check the system allocated IP adres
+#  vi /etc/sysconfig/network-script/ifcfg-eth0 : to check the system devic type like hardware address, IP type, UUID DEVICE
+=" eth0
+BOOTPROTO=" dhcp
+HWADDR=" 00:29:95:AB:4D
+ 
+# ifdown eth0 : to down the eth port manually
+#ifup eth0: to up the ethernet port manually
+# service network restart : to restart the network service completely 
+# ethtool eth0 : to status of connected network 
+# system-config-network : to change the IP address graphically 
+# service network restart : to restart the service after assigned the IP address in graphic
+# hostname or echo $hostname : to check the computer name.
+# hostname ayub : to change the hostname 
+
+# vi /etc/sysconfig/network : to make parmanent entry for hostname
+# vi /etc/hosts : to make the entry in host file to do ping between two computer by hostname
+
+# vi /etc/resolv.conf : to make entry parmanent for DNS entry for resolve the hostname
+
+nameserver address of DNS 192.168.0.115
+
+
+# vi /etc/nsswitch.conf : to set the peroity to dns and local host.
+
+host 	file 	DNS 
+
+
+# cd /etc/sysconfig/network-script/ : to check the status of all ethernet port 
+# root test1 network-script] ls : to check the status of eth port  
+# cd  ifcfg -lo : to check the particular port infromation.
+#  cat /etc/sysconfig/network  : To check network status it is connected or not.
+# cat /etc/resolv.conf: to check the DNS entry
+# cat /etc/hosts : To check local host name and dns entry
+# ifconfig -a : to show the all port whether it up or down
+# ifconfig eth0 10.1.1.1 netmask 255.255.255.0
+# ifdown etho boot : to down the port in boot time.
+# ifup etho boot : to up the port in boot time.
+# route: to check the route in your network 
+# nestat -nr : to check defualt getway 
+# route add default gw 192.168.1.0 dev eth0 : to add the default getway for particular port.
+# ip addr show : to  check the LAN status in place of ifconfig
+# ip addr show etho : to check the LAN port status 
+#  ip route : to check the default route
+# ip -s link : to check the netowrk traffic 
+# dhclient eth0 : to allocate the IP address from DHCP
+# /etc/init.d/NetworkManager stop : to stop the netowrk manager service 
+# ls -l /etc/rc.d/init.d : to check all service 
+# chkconfig NetworkManager off /on : to stop and start the network Manager  service in real time.
+# etc/init.d/NetworkManager start : to start the setting of network parmeters
+# etc/init.d/network status :  to check the network status.
+# ls -l /etc/rc.d/init.d 
+# cat /etc/resolv.conf 
+# dig server name : to chek the all information about the particular server
+# mii-tool eth0 : to chek the status paticular LAN cable whether it's connected or not.
+# mii-tool etho -v : check the connected port status in details
+# ifconfig eth0 192.168.1.20 netmask 255.255.255.0 up : to assigned th IP address manually 
+# etc/init.d/network stop/start/restart 
+# ! V : to check 
+
+
+
+
+
+

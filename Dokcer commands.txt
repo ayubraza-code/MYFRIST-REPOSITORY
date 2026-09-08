@@ -1,0 +1,53 @@
+alias dfimage="docker run -v /var/run/docker.sock:/var/run/docker.sock --rm alpine/dfimage"
+dfimage -sV=1.36 nginx:latest
+
+==========
+Create the docker image using Intercative method 
+
+
+Creating the docker image using interactive method
+
+$ docker container run -it ubuntu:16.04
+
+apt-get update
+apt-get install curl git apache2 -y
+
+echo " Welcome to the world of Docker and Kubernetes" >/var/www/html/index.html
+cd /var/www/html
+apachectl -D foreground
+
+press ctrl+pq
+
+$ docker container inspect containerid
+
+check the ip of the container
+
+$ curl -v http://container_ip:80
+
+you will see the webpage
+
+Stop the container 
+
+$ docker container stop container_id
+
+Commit the container to docker image
+
+docker container commit containerid web:httpdv1
+
+list the new image using
+
+docker image ls
+
+run the new image 
+
+docker container run —name webserver1 -d -P web:httpdv1
+
+list ing container
+
+docker container ls
+
+you will see that no container is running state
+
+docker container ls -a
+
+you can see the container webserver1 is stopped. the container is stopped due to the wrong command. the command should be the command using which the application start(apa

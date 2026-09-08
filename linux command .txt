@@ -1,0 +1,164 @@
+[root@server ~]#  ls 
+anaconda-ks.cnf install.log install.log syslog
+[root@server ~]# mkdir test
+[root@server ~]# cp anaconda-ks.cnf test
+[root@server ~]# ls test
+anaconda-ks.cnf
+[root@server ~]# ll
+total 72
+
+[root@server ~]# mv install.log test
+ 
+[root@server ~]# cd /etc/ 
+[root@server etc]# cd..   change the directory 
+[root@server /] #cd - current path 
+[root@server ~]# pwd know about the current path
+[root@server ~]# mkdir test1
+[root@server ~]# ls
+test
+[root@server ~]# mkdir -p test/testa/testa1
+[root@server ~]# ls test
+testa 
+[root@server ~]# ls test/testa
+testa1
+[root@server ~]# rmdir test1 
+[root@server ~]# ls 
+anaconda
+
+[root@server ~]# rmdir -r test
+rm : desecend into directory 'test' ? Y
+rm : desecend into directory 'test'  test/testa ? Y
+
+[root@server ~]#  ls
+anaconda 
+[root@server ~]# mkdir -p test/testa/testa1
+[root@server ~]# rm -rf test : remove the all directory without any warrning.
+[root@server ~]# ls
+anaconda
+[root@server ~]# mkdir test 
+[root@server ~]# cp anaconda-ks.cfg test
+[root@server ~]# ls test 
+anaconda-ks.cnf
+[root@server ~]# ll
+72 
+ [root@server ~]#  mv install.log test  :  to move the directory and file 
+[root@server ~]# mv test srv1 : to rename the directory 
+[root@server ~]# less /etc/profile : to view the login detail of the user.
+[root@server ~]#  nice 20----- 19 : to set the process time
+[root@server ~]# ps -ec pid,nice, comm | grep httpd
+2498	 -10 httpd
+2501 	0 httpd
+2502	0 httpd 
+2503	0 httpd
+2504	0 httpd
+2505	0 httpd
+2506	0 httpd
+2507	0 httpd
+2508 	0 httpd
+[root@server ~]# renice -na -5 2501 
+[root@server ~]# top : to view the running process 
+[root@server ~]#  system-conf-user & : to view log in issue with particular user.
+[root@server ~]# cd /home/
+
+
+
+========================
+
+
+[root@server ~]# ls 
+amjad javad
+[root@server ~]# ll
+total 58
+[root@server ~]# chown  - r javed :javed javed  : change the ownership 
+[root@server ~]#   cd /home/
+amjad javed
+[root@server ~]# ll 
+total 8
+drwx 25 amjad 4096 oct 14 0505
+[root@server ~]#  chown  - r javed :javed javed
+[root@server ~]#  cat << EOF > test.txt
+> Hello reader this is RhEL tranining 
+>EOF
+=================================
+
+Lecture No 3
+
+*Understand and setup Basic Permission 
+*Ownersip and attribute 
+*Manage service 
+*Basic troubleshooting 
+
+
+[root@server ~]#  Read=r, 4	write=r,2	Execute=x,1 7
+[root@server ~]# ls
+[root@server ~]# ls /home/
+amjad javed
+[root@server ~]# rwx-xr-x 755
+[root@server ~]# cp test.txt /home/javed/
+[root@server ~]# ls -l : to view the permission of the particular group and user
+[root@server ~]# chmod o+w test.txt 
+[root@server ~]# chome 600 test.txt
+
+[root@server ~]# umask  
+0022
+[root@server ~]#  file 666-umask 777-022=755 
+[root@server ~]# chown javed: Javed test.text
+[root@server ~]# vi test.txt
+[root@server ~]# chwon -r javed: javed test.txt : to change the ownership on child folder
+[root@server ~]# chwon -r javed:javed folder name
+[root@server ~]# chgrp amjad test.txt
+[root@server ~]# clear
+[root@server ~]# ls -l
+listed the all permitted user and group, file
+[root@server ~]# chgrp javed:javed test.txt
+[root@server ~]# chat 
+[root@server ~]# chattr +i text.txt : to change the attribute of paricular file so that it cant be deleted
+[root@server ~]# lsattr
+[root@server ~]# rm test.txt
+rm: remove regular file test.txt '? Y
+rm: cannot remove 'test': Operation not permitted 
+[root@server ~]#  chatt -i text.test : to revert the change attribute on partical file
+[root@server ~]# cd /etc/ init.d/
+[root@server init.d]# ls
+listed the all services
+[root@server ~]#   less sshd : to view the particual service
+listed the details of particular service
+[root@server ~]# service cups status : to check the running service status
+[root@server ~]# service cups stop : to stop the service
+[root@server ~]# service cups start : to start the service
+[root@server ~]# chkconfig  --list : to view the all service 
+[root@server ~]# chkconfig  --list cups 
+listted the particular status
+[root@server ~]# chkconfig cups off : to off the particular service
+[root@server ~]# chkconfig --list cups
+[root@server ~]# chkconfig --level 35 on : to turn on the service level
+[root@server ~]# vi test.txt : to open andy file
+what is the error 
+last activity on the servere/workstaion 
+R&D for solution 
+[root@server ~]#  var/log/message
+[root@server ~]# var/log/audit/audit.log
+[root@server ~]# var/log/secure
+[root@server ~]# var/log/https, mail, ftp 
+[root@server ~]#  top, renice, ps. df, -h, df, -ah free, swap
+fidsk -l lspci, lsusb, dmidcode free, swap 
+
+System-config-service : to check the sevice configuration file
+
+
+
+
+
+ 
+
+
+
+
+
+
+[root@server ~]# cat test.txt : view the content of file
+[root@server ~]#  cat anaconda-ks.cnfg test.txt > test1.txt
+[root@server ~]#   less test.txt
+[root@server ~]# vi
+
+

@@ -1,0 +1,54 @@
+Permission 
+
+Read : 	4 
+Write : 	2
+Execute : 1
+
+7
+
+# umask 
+
+# root 0022 
+# file : 666
+# other : 002
+# Directory : 777
+
+# umask : to  check the umask
+# vi /etc/bashr : to make the umask parmanetly umask 003
+
+# vi /home/user/,bashrc
+
+# chmode u+rw /filename
+
+# chmod u=rwx,g=rwx,o-rwx /foldername : to change the permission on th folder but exclude the other 
+# chmod u=rwx,g=rwx,o=rwx /foldername : to change the permssion on the folder to everyone.
+
+# chown aryan,mktg /mktgdata
+# chown aryan:mktg /mktgdata 
+
+# chgrp mktg /mktgdata : to change the group.
+# chmod -R 770 /mktgdata : to set permission to subdirectory
+
+
+
+
+
+
+# chown g+r /dirname
+
+# vi /file1
+
+deli
+patna 
+mumbai
+dhanbad
+ldjflasjdfl
+
+:%s/oldstring/newstring/g
+
+search in string by word 
+
+/string and it will higlight 
+
+
+

@@ -1,0 +1,40 @@
+/root
+/boot
+
+Packaga need to install 
+
+Package Name: system-config-kickstart
+
+run command system-config-kickstart
+after run the above command we need to change some setting time zone and give the root password and installation method like : CDROM, NFS, FTP, HTTP, HARD DRIVE, if you have image in ftp then you can give path of ftp
+c: basic information : there is no need to anything 
+b: partition table you need specify the partition size for /boot / swap
+
+like : /boot 200MB  / 20000GB swap 4000GB double of your ram
+then jump to package instalation section : you can select the desktop version or server version as per your requirement.
+after save the configrution into your folder like /var/ftp/pub this you have to install the vsftpd package 
+
+last and important work.
+How to install linux using kickstart in another system. in above process you have just configure kickstart.
+
+step 1. restart the system where you want to install fresh linux using kickstart 
+step 2. after pressing restart button just then enter Esc key from your keyboard and run the following command this command you have to write in boot option after pressing Esc your boot will open.
+
+"linux ks=:ftp://192.168.0.81:/pub/ks.cfg
+
+
+
+then create the dir and share it.
+
+/test /ks.cfg : Move the configuration file into the dir 
+
+share the dir 
+
+vi /etc/exports
+
+/test *(rw,sysn,no_root_sqaush)
+
+:wq!
+
+boot from : Linux :ks=nfs:192.168.0.10:/test/ks.cfg 
+

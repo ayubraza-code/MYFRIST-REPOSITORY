@@ -1,0 +1,8 @@
+How to mount the s3 bucket on linux machine.
+
+# yum remove fuse fuse-s3fuse : to remove the old fuse 
+
+# yum install gcc gcc-c++ openssl-devel libstdc++-devel curl-devel libxml2-devel mailcap s3fs-fuse fuse-devel fuse-libs 
+
+Then you need to create the s3 bucket on aws.
+and create the user 

@@ -1,0 +1,21 @@
+Kickstart 
+
+Mkdir /var/www/html/rhel6
+copy the RHEL DVD contents in to "rhel6" folder
+
+cp -ar /mnt/* /www/html/rhel6
+cd /var/www/html/rhel
+chwon -R root.root*
+
+mkdir /var/www/html/ks
+
+copy the anaconda.cfg file into "ks" folder rename it "ks.cfg" open the file 
+in editor and replance the word "cdrom" to url-url
+
+http://ipoflocalserver/rhel6*
+start the webserver "service httpd start" Disable firewall" service iptables stop"
+
+Insert Linux DVD on another PC which is on LAN 
+On boot screen, press "Esc" and type following command 
+Linux ks=http://ipofks_server/ks/ks.cfg
+

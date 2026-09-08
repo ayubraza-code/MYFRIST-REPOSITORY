@@ -1,0 +1,13 @@
+FTP 
+
+# Service Name : vsftpd 
+# vi /etc/vsfpd/vsftpd.conf : to enter the configuration of FTP
+# /etc/init.d/vstfpd start or service vsftpd start : to start the FTP service
+# chkconfig vsftpd on : service will be start after restart the system.
+# system-config-firewall& : enter firwall setting to allow FTP port on firewall in GGUI mode and checked On FTP then click on Apply.
+# iptable -vL : to check the FTP port whether it's allow on firewall or not.
+# then log in with different user and try to access the FTP server through browser if you get the error message " 500 oops: cannot change directory, home/user then you have to checked the 
+
+# setsebool -P ftp_home_dir=1 : fixed the previous error message then particular use able to access the ftp service 
+# cp instlal.log /home/user : then you can view install.log file on user home dire through ftp 
+	

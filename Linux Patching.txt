@@ -1,0 +1,60 @@
+Linux Patching  
+
+# cat /etc/redhat-release : to check the version of os
+
+# RHN classic subscription 
+# Redhat satelite <--proxy server 
+# Local repositroy through FTP OR HTTP
+ 
+#rhn_register and you need to login with user id and password
+
+# spacewalk-channel -l
+# spacewalk-channel -c mysatelite_channel -u root -p : to login with spacewalk-channel 
+
+# yum check-update : to check the update list 
+# yum check-update | wc -l
+
+# yum updateinfo summary : to check the update information summary
+
+# yum updateinfo --security : to check the security update
+
+# yum update : to update the package for patching 
+
+# yum update -x package name : exclud the package 
+# yum update --exclud package name 
+
+after completed the patching then you check your os version 
+
+# cat /etc/redhat-release : it will show you latested os version 
+
+# lsb_release -a : 
+
+then you need to restart the system check the system lasted version 
+
+Rollback package with YUM-ROLLBACK from RHEL 6.5 to RHEL 6.2
+
+# yum history : to check the all installed package history
+# yum history list : same 
+
+# rpm -qa | grep yum : to check the yum-plugin-security and this package help to run the yum history.
+
+# rpm -ql yum-plugin-security-1.1.30.el6.noarch
+then you will get the yum plugin list 
+/etc/yum/pluginconf.d/security.conf
+
+#cat /etc/yum/pluginconf.d/security.conf
+[main]
+enabled=1
+it will show yum history repo is enable
+
+# yum history undo 7 
+
+# /var/lib/yum/history/2018-12-30/8
+# cat config-main exclud ssh : if you want to exclud the particular package.
+
+# yum history undo 7 : 
+# uname -a : to check the os version 
+
+
+
+

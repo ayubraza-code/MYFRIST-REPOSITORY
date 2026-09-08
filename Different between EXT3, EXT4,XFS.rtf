@@ -1,0 +1,458 @@
+{\rtf1\ansi\ansicpg1252\deff0\deflang1033{\fonttbl{\f0\fnil\fcharset0 Calibri;}}
+{\colortbl ;\red155\green0\blue211;}
+{\*\generator Msftedit 5.41.21.2510;}\viewkind4\uc1\pard\sa200\sl276\slmult1\cf1\lang9\ul\b\f0\fs22 Linux File Systems: Ext2 vs Ext3 vs Ext4 vs Xfs\par
+\cf0\ulnone\b0\par
+ext2, ext3 and ext4 are all filesystems created for Linux. This article explains the following:\par
+High level difference between these filesystems.\par
+How to create these filesystems.\par
+How to convert from one filesystem type to another.\par
+\par
+\par
+\cf1\ul\b Ext2\par
+\cf0\ulnone\b0 Ext2 stands for second extended file system.\par
+It was introduced in 1993. Developed by R\'e9my Card.\par
+This was developed to overcome the limitation of the original ext file system.\par
+Ext2 does not have journaling feature.\par
+On flash drives, usb drives, ext2 is recommended, as it doesn\rquote t need to do the over head of journaling.\par
+Maximum individual file size can be from 16 GB to 2 TB\par
+Overall ext2 file system size can be from 2 TB to 32 TB\par
+How to create an ext2 filesystem\par
+\cf1\b # mke2fs /dev/sda1\par
+\cf0\b0\par
+\cf1 Ext3\par
+\cf0 Ext3 stands for third extended file system.\par
+It was introduced in 2001. Developed by Stephen Tweedie.\par
+Starting from Linux Kernel 2.4.15 ext3 was available.\par
+The main benefit of ext3 is that it allows journaling.\par
+Journaling has a dedicated area in the file system, where all the changes are tracked. When the system crashes, the possibility of file system corruption is less because of journaling.\par
+Maximum individual file size can be from 16 GB to 2 TB\par
+Overall ext3 file system size can be from 2 TB to 32 TB\par
+There are three types of journaling available in ext3 file system.\par
+Journal \endash  Metadata and content are saved in the journal.\par
+Ordered \endash  Only metadata is saved in the journal. Metadata are journaled only after writing the content to disk. This is the default.\par
+Writeback \endash  Only metadata is saved in the journal. Metadata might be journaled either before or after the content is written to the disk.\par
+You can convert a ext2 file system to ext3 file system directly (without backup/restore).\par
+\par
+\par
+\cf1\b How to create ext3 file system :-\par
+# mkfs.ext3 /dev/sda1\par
+(or)\par
+# mke2fs \endash j /dev/sda1\par
+( -j for adding journaling capability )\par
+How to  convert  ext2 to ext3 :-\par
+# umount /dev/sda2\par
+# tune2fs -j /dev/sda2\par
+# mount /dev/sda2  /var\par
+\cf0\b0\par
+ \cf1\ul\b Ext4\par
+\cf0\ulnone\b0 Ext4 stands for fourth extended file system.\par
+It was introduced in 2008.\par
+Starting from Linux Kernel 2.6.19 ext4 was available.\par
+Supports huge individual file size and overall file system size.\par
+Maximum individual file size can be from 16 GB to 16 TB\par
+Overall maximum ext4 file system size is 1 EB (exabyte). 1 EB = 1024 PB (petabyte). 1 PB = 1024 TB (terabyte).\par
+Directory can contain a maximum of 64,000 subdirectories (as opposed to 32,000 in ext3)\par
+You can also mount an existing ext3 fs as ext4 fs (without having to upgrade it).\par
+Several other new features are introduced in ext4: multiblock allocation, delayed allocation, journal checksum. fast fsck, etc. All you need to know is that these new features have improved the performance and reliability of the filesystem when compared to ext3.\par
+In ext4, you also have the option of turning the journaling feature \ldblquote off\rdblquote .\par
+\par
+\cf1\b Creating ext4 file system :-\par
+# mkfs.ext4 /dev/sda1\par
+(or)\par
+# mke2fs -t ext4 /dev/sda1\par
+Converting ext3 to ext4\par
+( Warning :- Never try this live or production servers )\par
+# umount /dev/sda2\par
+# tune2fs -O extents,uninit_bg,dir_index  /dev/sda2\par
+# e2fsck -pf /dev/sda2\par
+# mount /dev/sda2 /var\par
+ \par
+Find your servers filesystem type\par
+We can find the filesystem type used in our servers using any one of the following commands\par
+# mount\par
+/dev/sda3 on / type ext3 (rw)\par
+proc on /proc type proc (rw)\par
+/dev/sda1 on /boot type ext3 (rw)\par
+tmpfs on /dev/shm type tmpfs (rw)\par
+# file -sL /dev/sda1\par
+/dev/sda1: Linux rev 1.0 ext3 filesystem data (needs journal recovery)\par
+# df -T | awk \lquote\{print $1,$2,$7\}\rquote  | grep \ldblquote ^/dev\rdblquote\par
+/dev/sda3 ext3 /\par
+/dev/sda1 ext3 /boot\par
+\cf0\b0\par
+\par
+\cf1\ul\b XFS\par
+\cf0\ulnone\b0\par
+XFS is a high-performance file system which was designed by SGI for their IRIX platform. Since XFS was ported to the Linux kernel in 2001, XFS has remained a preferred choice for many enterprise systems especially with massive amount of data, due to its high performance, architectural scalability and robustness. For example, RHEL/CentOS 7 and Oracle Linux have adopted XFS as their default file system, and SUSE/openSUSE have long been an avid supporter of XFS.\par
+\par
+XFS has a number of unique features that make it stand out among the file system crowd, such as scalable/parallel I/O, journaling for metadata operations, online defragmentation, suspend/resume I/O, delayed allocation for performance, etc.\par
+\par
+If you want to create and mount an XFS file system on your Linux platform, here is how to do it.\par
+\par
+XFS is packed full of cool features like guaranteed rate I/O, online resizing, built-in quota enforcement, and it can theoretically support filesystems up to 8 exabytes in size. It\rquote s been used on Linux since about 2001, and is available as an install option on many popular Linux distributions. With variable block sizes, you can tune your system like a sliding scale to tweak for space efficiency or read performance.\par
+\par
+    Best for extremely large file systems, large files, and lots of files\par
+    Journaled (an asymmetric parallel cluster file system version is also available)\par
+    POSIX extended access controls\par
+\par
+The XFS file system is Open Source and included in major Linux distributions. It originated from SGI (Irix) and was designed specifically for large files and large volume scalability. Video and multi-media files are best handled by this file system. Scaling to petabyte volumes, it also handles great deals of data. It is one of the few filesystems on Linux which supports Data Migration (SGI contributed the Hierarchical Storage Management interfaces into the Linux Kernel a number of years ago). SGI also offers a closed source cluster parallel version of XFS called cXFS which like cVxFS is an asymmetrical model. It has the unique feature, however, that it\rquote s slave nodes can run on Unix, Linux and Windows, making it a cross platform file system. Its master node must run on SGI hardware.\par
+\par
+Recommended Use: If you really like to tweak your system to meet your needs, XFS is a great way to go.\par
+\par
+The XFS file system is an extension of the extent file system .XFS is a high performance 64 bit journaling file system .Support of XFS\par
+was merged into the linux kernel in around 2002 and In 2009 Red Hat Enterprise Linux version 5.4 usage of XFS file system .\par
+Now RHEL 7.0 uses XFS as the default file system .\par
+\par
+XFS supports maximum file system size of 8 exbibytes for 64 bit file system .Some comparison of XFS file system is XFS file system cannot be shrunk and poor performance with\par
+deletions of large numbers of files.\par
+\par
+32-bit system 64-bit system\par
+File size: 16 Terabytes 16 Exabytes\par
+File system: 16 Terabytes 18 Exabytes\par
+\par
+\par
+\cf1\b Creating Xfs file system\par
+\par
+#fdisk /dev/sdb <-create font="" partition="" the="">\par
+#mkfs.xfs -f /dev/sdb1 \par
+#mount -t xfs /dev/sdb1 /storage\par
+#df -Th /storage\cf0\b0\par
+#############################################################\par
+\par
+\par
+\par
+\par
+\par
+What\rquote s the Difference\par
+Between Linux EXT, XFS, and BTRFS Filesystems?\par
+\par
+\par
+\par
+\par
+\par
+\par
+Linux supports a range of file systems, including\par
+ones used on other operating systems such as Windows FAT and NTFS. Those may be\par
+supported by embedded developers but normally a Linux file system like the 4\par
+extended file system (ext4), XFS, or BTRFS will be used for most storage\par
+partitions. Understanding the options can help in selecting the right file\par
+system for an application.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The Linux file systems covered here include ones\par
+that would typically be used in embedded applications. There is also a class of\par
+clustered file systems designed for multi-node environments like Red Hat\rquote s\par
+Global File System (GFS), GlusterFS, and Lustre.\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+We start with an overview of features, followed by\par
+a more detailed description of each.http://www.electronicdesign.com/sites/electronicdesign.com/files/WTD_Linux_TableNew.gif\par
+\par
+\par
+\par
+\par
+\par
+\par
+The Extended File System\par
+\par
+\par
+\par
+\par
+\par
+\par
+The Extended File System is actually a family that\par
+currently includes ext2, ext3, and ext4. It was the de facto standard for many\par
+years and it is still commonly used.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The ext2 file system was introduced in 1993 and\par
+supported Linux features like symboliclinks and long file names. It can now\par
+handle volumes up to 32 Tbytes and file sizes up to 2 Tbytes. It is still used\par
+on many flash-based storage systems along with the FAT file system. It lacks\par
+the journal system found in ext3 and ext4.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The ext2 file allocation uses a multilevel\par
+hierarchy that provides fast access for smaller files (Fig. 1). The\par
+first dozen links in a file\rquote s inode reference data blocks for the start of the\par
+file. Larger files add a single- and then double-level reference before data is\par
+accessible.\par
+\par
+\par
+\par
+\par
+\par
+\par
+Fig. 1\par
+\par
+\par
+\par
+\par
+\par
+\par
+1. The ext2 file system has a file definition (inode)\par
+that includes details about the file and links to data nodes with links to\par
+index nodes at the end. Small files would not use those.\par
+\par
+\par
+\par
+\par
+\par
+\par
+An ext2 file system can be upgraded to ext3. The\par
+ext3 file system adds journaling, online file system growth capabilities, and\par
+an HTree indexing system for larger directories. If these features are not used\par
+then the ext3 file system matches an ext2 file system.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The ext3 file system does not include newer\par
+features like dynamic inode allocation and extents. The advantage is that the\par
+file system metadata is in fixed, known locations. There are redundant data\par
+structures in place to improve recoverability.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The journaling system for ext3 operates in one of\par
+three modes: journal (low risk), ordered (medium risk) and writeback (high\par
+risk). The first mode writes metadata and file contents to the journal,\par
+effectively saving the information twice. The ordered mode only puts the\par
+metadata in the journal and writes the file data exclusively to the file system\par
+data structure before the journal entry is committed. The writeback mode makes\par
+no guarantee as to when the metadata is committed. This is faster, but affects\par
+what can be recovered if a crash occurs.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The ext4 file system adds a number of major\par
+features, including file systems as large as 1 Ebyte and files up to 16 Tbytes.\par
+Extents replace the traditional block-mapping mechanism used with its earlier\par
+siblings. Even though it\rquote s backward compatible, an ext4 file system cannot be\par
+mounted as an ext3 file system if newer features like the extent support are\par
+enabled.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The ext4 file system supports persistent\par
+pre-allocation\emdash useful for applications like streaming media where sequential\par
+access performance is paramount. It also supports delayed allocation. The\par
+journals are checksummed for improved reliability, and there is a multiblock\par
+allocator. File system checking is significantly faster.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The ext4 system was built on the existing\par
+infrastructure, making certain features difficult to implement. It does not\par
+currently support the secure deletion file attribute. Newer file systems like\par
+XFS and BTRFS offer improvements that may or may not be amenable to certain\par
+applications.\par
+\par
+\par
+\par
+\par
+\par
+\par
+XFS\par
+\par
+\par
+\par
+\par
+\par
+\par
+XFS is a 64-bit journaling file system initially\par
+developed by Silicon Graphics. It is designed for parallel I/O based on allocation\par
+groups. This allows a system to scale based on the number of I/O threads and\par
+file system bandwidth. It is designed to span multiple storage devices. XFS\par
+includes its own volume manager.\par
+\par
+\par
+\par
+\par
+\par
+\par
+It uses B+ trees for the directories and file\par
+allocation. The file system is partitioned into allocation groups (AG) that\par
+have their own allocation and free space management. Files are allocated used\par
+extents (Fig. 2) that use contiguous blocks when possible. The\par
+number of extents usually grows as a file\rquote s size increases. XFS can handle\par
+variable block sizes, sparse files, and snapshots.\par
+\par
+\par
+\par
+\par
+\par
+\par
+Fig. 2\par
+\par
+\par
+\par
+\par
+\par
+\par
+2. Extent-based allocation uses larger continuous\par
+blocks for more efficient storage and access. Extents are referenced via a B+\par
+tree.\par
+\par
+\par
+\par
+\par
+\par
+\par
+XFS uses a logging system to track updates. This\par
+process can be synchronous or asynchronous with respect to file updates. The\par
+former is more-or-less prone to problems when errors occur, but the latter is\par
+faster and more efficient when multiple tasks and files are involved. The log\par
+can be store on a separate device to further improve reliability. XFS has Data\par
+Migration API (DMAPI) that can take advantage of hierarchical storage\par
+management services.\par
+\par
+\par
+\par
+\par
+\par
+\par
+One notable feature of XFS is Guaranteed Rate I/O\par
+(GRIO). This allows applications to reserve bandwidth. This can be very useful\par
+in embedded applications. The file system calculates the available performance\par
+and adjusts its operation according to the existing reservations. \par
+\par
+\par
+\par
+\par
+\par
+\par
+BTRFS\par
+\par
+\par
+\par
+\par
+\par
+\par
+The BTRFS file system is based on a copy-on-write\par
+(COW) B-tree\u8205?. According to Chris Mason, the\par
+principal BTRFS author, its goal was \ldblquote to let Linux scale for the\par
+storage that will be available. Scaling is not just about addressing the\par
+storage but also means being able to administer and to manage it with a clean\par
+interface that lets people see what\rquote s being used and makes it more reliable.\rdblquote\par
+\par
+\par
+\par
+\par
+\par
+\par
+BTRFS is also an extent-based storage system like\par
+XFS. It is space efficient for small files and indexed directories, and\par
+supports dynamic inode allocation. It handles multiple storage devices and\par
+provides support for RAID striping, mirroring and striping+mirroring. BTRFS is\par
+also flash drive aware with direct support for the TRIM/discard operations.\par
+\par
+\par
+\par
+\par
+\par
+\par
+The system supports compression, writeable, and\par
+read-only snapshots, along with efficient incremental backup. The sub-volume\par
+system allows separate internal file system roots as well as quota system\par
+implementations. Out-of-band deduplication is supported. These features can be\par
+very useful in high-availability embedded systems.\par
+\par
+\par
+\par
+\par
+\par
+\par
+BTRFS has minimal information stored in fixed\par
+locations. This is an advantage for ext2/3/4 migration since in-place\par
+conversion is possible, assuming that sufficient free space is available. In\par
+addition, BTRFS is the underlying storage system for Ceph, an open-source\par
+cluster file system.\par
+\par
+\par
+\par
+Feature\tab\tab EXT4\tab\tab XFS\tab\tab BTRFS\par
+Architecture\tab\tab Hashed B-tree\tab B+ tree\tab Extent based\par
+Introduced\tab\tab 2006\tab 1994\tab 2009\par
+Max volume size\tab 1 Ebytes\tab 8 Ebytes\tab 16\par
+  Ebytes\par
+Max file size\tab\tab 16 Tbytes\tab 8 Ebytes\tab 16\par
+  Ebytes\par
+Max number of files\tab 4 billion\tab 264\tab 264\par
+Max file name size\tab 255 bytes\tab 255 bytes\tab 255 bytes\par
+Attributes\tab Yes\tab Yes\tab Yes\par
+Transparent compression\tab No\tab\tab No\par
+Transparent encryption\tab Yes\tab No\tab Yes\par
+Copy-on-Write (COW)\tab No\tab Planned\tab Yes\par
+Snapshots\tab No\tab Planned\tab Yes\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+\par
+ \par
+}
+ 

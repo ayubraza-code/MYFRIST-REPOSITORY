@@ -1,0 +1,81 @@
+# fdisk -l : to check the partion 
+# cat /proc/paritions : to check the partion 
+once install the linux it will three partion 
+
+parted --list : view the all primary partion 
+
+/
+/boot
+/swap 
+
+MBR - 512 bytes
+
+# fdisk /dev/sda : to create the partion and it will give you option chose the option to create and modify and have to press the m for help
+
+
+a - toggle a bootable flag
+n - create the partion 
+# P to print partion table 
+# extended partion 
+# Primary partion 
+
+E P what ever you have to create the partion 
+partion number (1-4) : 1 to 4
+
+then press P and it will show you created partion 
+then press the w save the partion 
+
+# partprobe to save the partion 
+# partx -a : to save the partion in partion table to recognize the karnel 
+
+
+
+# mkfs.ext4 /dev/sda : format the partion drive
+# mkfs -t ext4 /dev/sda : same 
+
+# vi /etc/fstab : to open the partion configuration file to edit new pariton 
+
+/dev/sdb	/root/test	ext4	defualt  0 0
+mounting device /mounting point  file system defualt permission 	logs file
+
+	
+
+
+
+Block : it store the all partion block
+Inodes: it store the information about the file
+superblock : it store the entry data of whole system.
+
+# tune2fs -l /dev/sda | more : to certain setting of partion and layout 
+
+# man fs to check the file system tune2fs 
+# fsck /dev/sda : to clean the drive with error 
+# 
+
+
+# dumpe2fs /dev/sda |grep -i inodes block superblock : to check the information about that files
+
+# mount -t ext4 /dev/sda5  /directory name : mount the partion 
+# ls on created directory au
+
+# df -ah : to check mounted drive and system has already mnt directory itself for temopery 
+
+# cd /mnt : to enter mount drive
+# ll : enter the mnt drive
+# mnt } touch asd 
+# ls : to view the 
+# df -hT : to view the all mount drive with system file
+# umount /abc to : to unmount the mount drive
+# vi /etc/fstab : to mount the partion parmanetly 
+/dev/sda	/mnt	ext4	defualt 	0	0 
+
+# mount -a :to mount the all partion parmanetly in exsiting partion tables.
+
+
+
+# chattr +i file name : to make permission on particular 
+# chattr -i file name : to make permission on particular file 
+
+# cfdisk /dev/sdb : to create the partion 
+
+# 

@@ -1,0 +1,20 @@
+Controlling service and daemons in Red Hat Enterprise Linux 7. 
+
+Boot process being with: 
+Bios (Basic Input/Output system)
+
+After completing hardeare initialization and check.
+
+2. Boot Loader is lodded - GRUB
+3. Boot loader access MBR on HDD
+4. Use the data there to start Linux Kernel.
+5. "Systemd" is the first process started by kerner on RHEL7 (PiD 1)
+
+6. System thn starts the nescessary daemons background process and service required to make the OS work.
+
+Introducation to systemd
+
+1. Systemd is a system and service manager
+2. compatible with sys vs init script 
+
+

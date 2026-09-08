@@ -1,0 +1,168 @@
+Veritas Volume Manager(VXVM) installation on RHEL6
+============
+download the storage foundtion package
+
+veritas info skill enter
+
+storage foundation 6.2
+
+unzip the downloaded veritas package 
+then go to dvd-redhatlinux for installation of vxm for redhat 6 and 7 before the run this you need to entery the /etc/hosts for ip and hostname 
+
+then run the installer ./installer
+after run the installer you will get the insllation procduser like view product requirement, install a product, etc
+
+and under view product requirment it wil list the different package for different OS
+
+after installatioin of required package run the pre installation check by pressing (P)
+
+after that select the number 3 vxm and enter your node name if everything is going well then no issue found in precheck and y for continue then press Y for term and condition then select 3 for all packages 
+
+after that it will install lots of rpm then press enter for continue 
+
+after installation of all rpm it will prompt you 
+enter a valid license key
+enable keyless licensing and complete system license later
+then press num 2
+
+then select 2 for SF enterprise 
+
+then it will prompt you to that enable the replication or not
+
+then it will check the license for all rpm 
+after completing this one it wil prompt you for summery file 
+
+after that go to .bash_profile file set the following path
+
+PATH=$PATH:HOME/bin:/etc/vx/bin:/opt/VRTS/bin:/usr/lib/vxfs
+
+# source .bash_profile : run after set the binary path  
+# vxdisk list : to check the vxm disk list
+
+if you get the any invalid disk then run following command
+
+# /etc/vx/bin/vxdiskunsetup -c clt2d0 : to add the invalid disk
+
+# vxdisksetup -i sdc : to add the disk in vxm
+# vxdg init datadg sdb: to create the disk group
+# vxdg -g datadg adddisk datadg02=sdc datadg03=sde: to add the exsiting volume to newly created group.
+
+# vxedit -g datadg rename sdb datadg01 : to rename the volume.
+
+# vxdg -g datadg rmdisk datadg04 : remove the disk from group
+# vxassist -g datadg maxsiz: to check the size of group.
+
+# vxassist -g datadg maxsize layout=mirror : to check the layout the mirroring.
+
+# vxassist -g datadg make datavol01 100M : to create the volume
+
+# vxassist -g datadg make datavol02 100M layout=mirror : to create the mirroring volume.
+
+# vxprint : to view the all the layout of volume group.
+
+# vxassist -g datadg mirror datavol01 datadg03 : to create the mirror wit volume group with particular disk group.
+
+# vxvol -g test_g -f start vol1 : active the disable volume
+
+# mkfs -t vxfs /dev/vx/dsk/datadg/datavol01 : to creat the file system.
+
+# mkdir /data01 : to create the mount point for volume
+
+# mount -t vxfs /dev/vx/dsk/datadg/datavol01 /data01
+
+# now make the entry on fstab files.
+
+# /dev/vx/dsk/datadg/datavol01 /data01 vxfs defaults 0 0
+
+# vxdiskadm : it will list all the Volume Manager support operations.
+
+Select an operation to perform: 4 for remove the disk for replacement.
+
+Enter disk name [disk>, list, q?] type list then you view the all disks and type removal disk : emco disk_dd5
+
+continue to operation then press Yes
+
+# vxprint -g mytestdg-ug
+
+# vxassist -g mytestdg maxsize : to check the size of disk group
+
+# vxassist -g mytestdg maxgrow testvol01: fo tind the size of exisiting volume upto how much it can grow.
+
+# vxassist -g mytestdg growto testvol1 500M : to increase the volume 
+
+Back up the configuration of the mydg disk group to the directory /dgbackup/mydg:
+
+# vxconfigbackup -l /dgbackup/mydg mydg : to take backup of vxm
+
+# vxconfigrestore -n -l /dgbackup/mydg1 mydg1
+
+Load the configuration of the mydg disk group from the default directory, and reinstall disks that have corrupted VxVM disk headers:
+
+# vxconfigrestore -p mydg
+
+Load the configuration of the mydg1 disk group from the backup files in the directory /dgbackup/mydg1 without reinstalling any disks that have corrupted private region disk headers:
+
+# vxconfigrestore -n -l /dgbackup/mydg1 mydg1
+
+Abandon the restoration of the mydg2 disk group at the precommit stage:
+
+# vxconfigrestore -d -l /dgbackup/mydg2 mydg2
+
+Commit the restoration of the configuration of the mydg disk group from the backup files in the directory /dgbackup/mydg:
+
+# vxconfigrestore -c -l /dgbackup/mydg mydg
+
+Restore the disk label for a disk disk_1 in the disk group mydg from the backup data
+
+# vxconfigrestore -r mydg disk_1
+
+
+ =======
+
+How to find the total diskgroup size in vertias volume manager.
+
+#vxprint -g mytestdg -ug
+TY NAME         ASSOC        KSTATE   LENGTH   PLOFFS   STATE    TUTIL0  PUTIL0
+dg mytestdg     mytestdg     -        -        -        -        -       -
+dm disk1        sdb          -        0.91g    -        -        -       -
+v  testvol1     fsgen        ENABLED  0.48g    -        ACTIVE   -       -
+pl testvol1-01  testvol1     ENABLED  0.48g    -        ACTIVE   -       -
+sd disk1-01     testvol1-01  ENABLED  0.48g    0.00g    -        -       -
+
+=====
+
+How to find maximum free size available in diskgroup to extend or increase?
+
+#vxassist -g mytestdg maxsize
+Maximum volume size: 903168 (441Mb)
+
+=====
+
+How to find the size of an existing volume upto how much in can grow
+
+#vxassist -g mytestdg maxgrow testvol1
+Volume testvol1 can be extended by 903168 to: 1927168 (941Mb)
+
+====
+
+How to increase the volume size in vertias volume manager or how to extend the volume size in vertias volume manager
+
+#vxassist -g mytestdg growto testvol1 500M
+
+#vxassist -g mytestdg growby testvol1 800M
+
+#vxresize -g mytestdg testvol1 1000M
+
+==
+
+How to decrease the volume size in veritas volume manager or how to reduce the volume size in veritas volume manager
+
+#vxassist -g mytestdg shrinkto testvol1 500M
+
+#vxassist -g mytestdg shrinkto testvol1 500M
+
+#vxresize -g mytestdg testvol1 800M
+
+
+
+

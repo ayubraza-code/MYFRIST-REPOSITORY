@@ -1,0 +1,33 @@
+User Managment
+
++++++++++++++++
+User categorization base on permission 
+
+ 
+Root 
+Ho-root
+
+local user 
+remote user 
+
+log in / Hon login 
+
+ps 
+
+# useradd -u 1004 -g 1005 -d /tmp -c " test user" -s /bin/bash test user : to creat the user with user id and gid and directory 
+
+# chage -l arshad : to check the pasword information of particular user.
+
+# chage -m 2 -M 30 -W 3 -I 5 arshad : to set the password policy  
+
+# ./etc/login.defs : user get defualt password policy from there and can change the password policy.
+# /etc/defualt/useradd : user get the defulat hom directory from there
+
+# /etc/skel : user get the profile sturcutersu 
+
+# groupadd group name: to add the group 
+#  usermod -a -G researcher arshad : to add the particualr user in particular group
+
+# /etc/rsyslog : it's generate the /var/log/ 
+
+# logrotate : it's define the size of log file 

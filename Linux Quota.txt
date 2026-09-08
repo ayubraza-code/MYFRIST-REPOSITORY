@@ -1,0 +1,117 @@
+QUOTA in Linux
+============================
+
+you need to modify the fstab file
+
+cd /etc/fstab
+
+
+/dev/sda /mnt ext4 default,usrquota 0 0
+
+
+#mount -o remount /newdataayub
+
+#mount | grep newdata
+
+#quotacheck -cum /newdata : to create the quota 
+
+c: create the quota 
+u: create the user 
+m: informed to OS don't mount with ready only mode  
+
+
+#edquota -u ali : to turn on the quota on particulat user
+
+# setquota -u ali 30000 35000 0 0 /newdata : to set quota
+
+# repquota -a : to check the exisisting quota 
+
+# su - ali : log in wit particular user
+
+# dd of=/dev/zero of=testfile bs=1024 ount=2500
+ 
+# edquota -up ali javed : to copy quota profile to another user (Javed)
+
+# quotacheck -cgm /newdata : to check the quota on group
+
+# setquota -g groupname 30000 35000 0 0/newdata
+
+# repquota -ga : to get report the quota 
+
+ayubayubayub
+# cryptsetup --verbose --verify-passphrase luksFormat /dev/sdc3
+
+# Are you sure? (Type uppercase yes): yes
+Enter LUKS passphrase:
+Verify passhrase:
+command successful.
+
+# cryptsetup lunksOpen /dev/sdc1 safedata
+Enter passphrase password :
+
+# ls -l /dev/mapper | grep safdata 
+# mksf.ext4 /dev/mapper/safedata 
+# mkdir /safework : then mount on safedata /safework 
+# mount /dev/mapper/safedata /safework 
+
+# restorecon -r /safework/ : restore the selinux for normal behavior
+
+# vi /ect/crypttab : to modify the cryttab file
+safedata 	/dev/sdc1 	none 
+
+# vi /etc/fstab
+
+/dev/mapper/safedata	/safework 	ext4 defualts 0 0 
+
+
+
+
+# 
+
+========================================
+# /etc/init.d/atd status : to 
+
+# at -f mysql-install.sh now+2minutes : 
+
+# atq : to check the job que 
+
+# atrm 1 : to remove the job que 
+
+
+# /etc/init.d/crond status : to check the service of cron 
+
+# cat /etc/crontab 
+
+39 06 * * * toch 
+
+
+192.168.0.1:/data 	/remotenfs	_netdev 0 0 : to bypass the network share on the boot 
+
+
+
+
+vi /etc/auto.misc
+
+
+# smbclient -U ali -L 192.168.0.1 
+enter the password : 
+
+#mkdir /windata 
+
+# mount -t cif -o user=ayub //192.168.0.1/Linuxshare /windata 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

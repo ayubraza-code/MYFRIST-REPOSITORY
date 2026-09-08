@@ -1,0 +1,23 @@
+1 POST 
+2 . Bios 
+/flopy 
+/HDD
+/USB
+/NTWRK 
+
+3 . size of mbr 512 
+
+
+446	: boot loader pro 
+64	: partition table info 
+2 	: validation check 
+
+4. Grub : grant unify booter
+/root read only mode mount 
+/sbin/init : excuate this program and process id 1
+/etc/inittab : to check the run level up 
+/etc/grub.conf : to change the boot prerity in the file from kernal 
+/boot/grub/grub.conf
+
+
+==============================================

@@ -1,0 +1,50 @@
+NFS Network file sharing 
+Port : 2049
+
+Network file system.
+
+Service Name : NFS 
+
+# service nfs status:
+
+creat the directory anf file 
+# mkdir /project 
+# cd /project 
+# project # cat>samplecode 
+This is file created for nfs
+
+# project # cat>samplecode1
+This is seconf file of nfs
+
+install service of nfs
+
+rpm -qa nfs : to check the installed packages 
+
+
+
+
+# vi /etc/exports : to mak the changes in configuration to share the directory 
+
+/test *(rw,sync,no_root_squash) if didn't take the 
+/test ip address to share 
+need to stop the following serivce to share the directoty over the netowrk 
+
+service iptables stop
+setenforce o
+service network Manager stop
+445
+# service nfs status : to check service of nfs before sharing 
+# exportfs -ra : to share the directory over the network with changes  
+# exportfs -a : to share the directory with sync 
+# exportfs : to view the shared the directory 
+# showmount -e 192.168.0.19 : to check the shared directory by IP address 
+# showmount -e server's ip address : to check the shared directoy from server on the client
+
+# mount -t nfs 192.168.1.112:/test1 /mnt : to mount the shared directoy on client side 
+# df -h : to view the shared the direcoty 
+# vi /etc/fstab : to make changes parmanently on the client side 
+
+#192.168.1.112:/test1  /mnt 	nfs default 	0 0
+                                                       soft /hard 
+# mount -a : to mount the all entry in configuation 
+

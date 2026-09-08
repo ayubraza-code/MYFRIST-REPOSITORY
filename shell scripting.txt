@@ -1,0 +1,71 @@
+ Number of users count through script
+
+Number of users
+echo Currently Logged in users are ` who | wc -l `
+echo Currently Logged in users are ` who -q `
+echo Logged in Users Count is: ` users | wc -w `
+echo "Success"
+~                
+:wq!
+
+==========
+#Number of files count in the current dir
+echo "Number of files in the current dir"
+ls | wc -l
+echo "are Existed"
+
+:wq!
+
+=====
+
+Number of files deleted in the current dir
+echo "Number of files ar deleted"
+lsof | grep -i deleted | wc -l
+echo "are deleted"
+
+====
+#Display the Domain Name
+hostname -d
+#Display IP Address
+hostname -i
+#Display current week Number
+date +%U
+#Display Linux Version Name
+uname -s
+#Display Name of the Processor
+uname -p
+#Display Date in the yyyy/mm/dd
+date +%F
+#Display Daynumber in year
+cal -j
+echo All commands successfully compiled
+
+====
+
+#reading your name
+echo -n "Enter your name: "
+read name
+echo You Entered Mr./Ms. $name
+
+
+
+===========
+
+#Reading any two number
+echo -n "Enter any number: "
+read num1 
+echo -n "Enter any number : "
+read num2
+echo Enter Number are: $num1 $num2
+=====
+#Arithematical Operations
+echo -n "Enter any Number: "
+read fno
+echo -n "Enter any Number: "
+read sno
+echo "Sum of Two Numbers is: " $[fno+sno]
+echo "Diff of Two Numbers is: " $[fno-sno]
+echo "Product of Two Numbers is: " $[fno*sno]
+
+=========
+

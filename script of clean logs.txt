@@ -1,0 +1,30 @@
+#!/bin/bash
+#should run only by root
+#by ayub alam
+
+LOG_DIR=/var/log
+ROOT_UID=0		#Only users with $UID o 			have root privilege
+LINES=25		#Default number of 			lines saved.
+E_XCD=66		#Can't change 			directory?
+E_NOTROOT=67		#Non-root exit error
+
+if [ "$UID" -ne "$ROOT_UID" ]
+then
+echo "You must be root to run this script."
+exit $E_NOROOT
+fi
+
+cd $LOG_DIR	# Doublecheck if in right directory.
+if [ pwd != "$LOG_DIR" ]	# or if [ "$PWD" != "$LOG_DIR" ]
+#Not in /var/log 
+then
+echo "Cannot change to $LOG_DIR."
+exit $E_XCD
+fi
+
+tail -$LINES messages > mesg.temp	#save last section of message log file
+mv mesg.temp message	# Becomes new log file.
+cat /dev/null > wtmp	# ':> wtmp' and '> wtmp' have the same effect.
+echo "All logs cleaned ..up."
+exit 0
+

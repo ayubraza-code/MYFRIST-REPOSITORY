@@ -1,0 +1,25 @@
+
+# vi user-add.sh
+
+#!/bin/sh
+for user in `more user-list1.txt`
+do
+echo "$user"
+useradd $user
+echo "$user@123" | passwd --stdin "$user"
+chage -d 0 $user
+done
+
+=
+
+#!/bin/bash
+userfile=/userlist
+username=$( cat /userlist | tr 'A-Z' 'a-z')
+password=$username@123
+for user in $username
+do
+useradd $user
+echo $password | passwd --stdin $user
+done
+echo "$(wc -l /userlist) users have been created" 
+tail -n$(wc -l /userlist) /etc/passwd 

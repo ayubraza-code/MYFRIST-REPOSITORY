@@ -1,0 +1,112 @@
+ll# uname -a : to view the version of os 
+
+configure the network card
+
+# vi /etc/sysconfig/network : to change the host name
+# vi /etc/hosts : to add the ip address and domain and client name in the configuration file 
+
+# scp /etc/host 192.168.20.1:/etc/host 
+
+
+
+configure the NFS 
+
+# mkdir /myfile
+
+# cd /myfile
+cat >file.txt
+it is file testing 
+
+# chmod 777 /myfile
+#  rpmquery nfs-utilscd
+nfs-utils.1.2.3-70.el6_8.1.x86_64
+# vi /etc/exports
+/myfile 	*(rw,sync)
+# service nfs restart 
+
+# service nfslock restart 
+# service rpcbind restart 
+
+#  /etc/sysconfig/network/selinux : to check the firewall on the server 
+
+# client machine
+
+======================
+
+# showmount -e 192.168.20.1  
+/myfile *
+
+# mdkir /myclient 
+# ll /myclient 
+
+# mount 192.168.20.1/myfile /myclient 
+# cd /mycleint 
+# create the file but file would created on server 
+
+after restart the client machine nfs mounting is disapear 
+
+so we need to mount the nfs on fstab 
+
+# vi /etc/fstab
+
+192.168.20.1	/myclient nfs	defualt 1 1 
+and save the file 
+
+# dh -ah 
+ but still nfs is not mount so need to run following command 
+
+# mount -a : it will refresh the fstab file 
+
+# df -ah : now you check the nfs mounting point 
+
+
+if you want to use th autofs in place of fstab
+
+check the autofs package
+
+# cd / 
+# misc 
+# vi /etc/auto.misc and edit the following mounting point 
+
+myproject -fstype=nfs	192.168.20.1/myfile
+:wq! save this file 
+
+# service autofs restart 
+how to open this dire 
+# cd /misc
+#cd myproject : under the myproject dir you will find the mount shared dir 
+
+# vi /etc/auto.master
+i
+#
+then now you can see the all files under nfs dir 
+if you want to give the access to particular group on particular dir then edit on autofs.master file 
+
+# vi /etc/autofs.master
+
+/misc /etc/auto.misc below this line you need to edit the following line 
+
+/itdepartment /etc/itdept.misc
+:wq! save this file vi /v
+
+after that under /etc/ you need to create on a file 
+myapp	-fstype=nfs	192.168.20.1/myfile 
+
+# service autofs restart 
+
+# cd / and you will find the itdep dir 
+
+# ll but nothing found 
+
+# cd myapp 
+# ll then you find the nfs mounted file 
+
+# df -ah 
+
+
+  https://www.youtube.com/watch?v=LdUo2Ox_g6U
+
+
+
+
+

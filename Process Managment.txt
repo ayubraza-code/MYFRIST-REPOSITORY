@@ -1,0 +1,92 @@
+process Managment
+============================
+Vie a Proccess 
+
+pstree 	: show process including the parent proccess 
+pstree -p	: show process with PID
+pstree -a	: show process with command line option being used to start the process
+ps-U username : shows the process that ar running for a particular user.
+ps u	: shows detailed process running under the currnet logged in user.
+ps aux	: shows all the process for all users.
+top	: update process status in real time 
+
+Press "h" key to view the command that can be used with it.
+
+Process Managment 
+
+Process Priorities 
+-------------------------
+changing the process priorities tells that system to allocate how much or how less CUP and other resoruces for the process 
+Starting value of each process is 0 which is called "nice"
+The "nice" value ranges from 19 to 20. Higher the number of nice value and process gets lesser CPU.
+
+Lower numer of nice value proccessor gets more cpu.
+
+nice -n -10 service vsftpd start  : start vsftd with more CPU -access values.
+ps-eo PID, nice, comm | grep servicename : shows the nice value.
+renice -n -4 PID : Modifies the nice value of running process 
+
+---------------------------------------
+Stopping Process 
+--------------------------------------
+kill PID 		: Sends gracefull shutdown message to process 
+Kill -s 15 PID	: send termination signal to process 
+kill -s 9 PID 	: Force close the process (non-clean shutdown)
+OR 
+kill -s 9 httpd 
+kill -s 1 PID 	: Re-Read config file 
+
+=======================================
+Seheduling jobs (cron & at)
+
+CRON 	: Works for jobs that execute recrusively 
+AT	: Works for jobs that have to be execute at a particular time.
+
+chkconfig --list crond 	: display the runlevel of cron 
+cat /etc/crontab 		: display the format of crontab 
+crontab -e 		: create cron job for current logged in user
+cat /var/spool/cron		: display crons jobs
+cd /dev/cron.daily		: any file put here shall execute daily by the system 
+
+crontab -e 	
+26 21 22	* *  touch/root/hello1.txt 
+:wq!
+  
+
+chkconfig --list atd 
+create a small scripts for "at" 
+
+vim mysql-i.sh 
+  	!#/bin/bash
+	yum -y install mysql 
+	:wq 
+	chmod u+x mysql-i.sh  : make the file executable 
+	at -f my_sql.sh now2minutes : -f specifies a file runs 2 minutes from now 
+
+	atq 	: show the "at" queue 
+	atrm jobnum	: Removes job from "at" queue
+	ls /var/spool/at 	: 
+	atq 		: to view jobs scheduling 
+
+==============================
+Runlevel 
+
+A run level defines what process are running on a system
+There are tolal 8 run levels in Linux
+Only one runlevel can be active at a time
+
+0	= halt 
+1	= singal user mode 
+2	= Basic multi user (text en, no NFS, most network service)
+3	= Full multi user mode (text env)
+4	= Not used
+5	= Multiuser GUI
+6	= Reboot 
+
+runlevel		: shows runlevel
+telinit runlevelnum	: Switching b/w run level
+telinit 3		: Switch to runlevel 3 during run time.
+
+vim /etc/inittab	: Change or view the runlevel 
+
+

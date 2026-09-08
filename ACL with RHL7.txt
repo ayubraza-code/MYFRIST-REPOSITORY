@@ -1,0 +1,23 @@
+Access control list 
+====================
+
+There is two type of ACL 
+1). Default ACL
+2).   
+
+# setfacl -m g:mktg:rwx /data : to set the ACl on group.
+
+# setfacl -Rm g:mktg:rwx /data : to set the recurseive ACl on the directory 
+
+# setfacl -dm u:adil:rwx /data : to set the default ACl on data with particular user
+
+# setfacl -m u:adil:--- /data : to revock the permission to particular user on directory.
+
+# setfacl -m o::rwx /data/ : to set the full permission to other on ACl
+
+# setfacl -b /data : to remove the ACl for all
+ 
+# setfacl -x u:adil /data/ : to remove the ACl of particular user on the directory 
+
+
+ 

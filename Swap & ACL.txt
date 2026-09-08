@@ -1,0 +1,30 @@
+# mkswap -L NESWAP /dev/sdd2
+
+after that we need to restart the machine.
+
+# swapon - L NEWSWAP 
+ after that there is need to update the entry in fstab
+
+ /dev/sdc2	swap	swap	defaults 0 0
+
+:wq!
+
+open the fstab and edit the any mount partion and acl 
+
+and create the file on mounted partition 
+
+# getfacl file name : the you will see the right of file
+
+# setfacl -m u:username:rw /mounted directory/file name 
+
+then login with particular user and check file the you able to edit on it.
+
+if you want to remove the permission then follow the following command 
+
+# setfacl -x u:username: space with black and file name 
+# setfacl -b : to remove all special permission
+
+
+
+
+

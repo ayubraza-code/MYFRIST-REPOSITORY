@@ -1,0 +1,37 @@
+Acl Permission 
+
+# setfacl -m u:afzal:rwx  file name : to set permission to particular user.
+# getfacl file : to view the all informaion about the file 
+# setfacl -x file name u:afzal  : to remove the permission from paticualr user 
+
+# setfacl -b file name : to remove permission from file for all user,
+
+Special permission 
+
+suid : command 
+sgid : direcotry  
+sticky bit : direcotry
+
+# which passwd : to check the binary of commmand
+# ls -l /usr/bin/passwd
+# chmod u+s /usr/sbin/useradd : to change the special permssion to useradd command for other user
+
+# chmod o+x /usr/sbin/useradd : to change permssion on other user for excuate 
+
+sgid 
+
+# chmod g+s directory name: to change the permission on particualr directory to access the  
+# chmod o+t directory name : to change the permission to delete the directory from different user.
+
+
+
+
+
+
+
+
+
+
+
+
+

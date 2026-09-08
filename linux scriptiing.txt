@@ -1,0 +1,106 @@
+23th Aug 2015 
+
+#! /bin/bash
+# author : ayub
+
+# version : 1.0 
+#Description : add bulk user3
+# Uage: $0 user 1 u2
+
+for user in $ cat (cat /root/userlist)
+
+do
+useradd $USER
+echo "$user" ! passwd ---sdtin 
+
+
+
+Scripting for loops
+continused
+
+can also use command -output and files list:
+
+for num in $ (se 1 10)
+assing 
+
+
+
+=========================================
+Tool for extracting text
+
+. File content : less and cat
+. file excerpts : head and tail
+extract by colume for 
+
+
+
+==============
+
+
+#tail -n 5
+#tial -f /var/log/messsage : live time log monitoing for any services
+
+
+view file excerpts
+Head and tail
+
+ Head : Display the first 10 lines of a file
+ Use -n 
+
+
+
+Extracting test by keyword
+
+
+Printing 
+
+
+use -i search case sensetive 
+use -n search by line
+use -v to print line not containing pattern
+use - 
+
+Disk and excaustion montior : Deaemon
+
+#grep 'bash$' passwd
+
+======================
+
+Extracting test by colume or field
+
+Display specific colume of file or STDIN data
+
+$cut -d: -f1 /ect/passwd
+
+Cut
+-d by specific by the colume delimiter 
+-f specific the colume to print
+-
+
+
+WC 
+
+Use
+-i for only line count
+-w for only word count
+-
+
+
+===============
+
+Tools for analyzing text
+
+Text stat
+
+
+sort -u remove duplicate line form input
+uniq: 
+
+
+==========================
+
+Sed
+
+example:
+
+qu

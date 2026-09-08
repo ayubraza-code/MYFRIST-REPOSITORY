@@ -1,0 +1,28 @@
+free -m : to check the memory of the system.
+free -h : t check the memory in human readble forms
+top : you can also check the status of memory and swap cash
+
+snyc : to flash the file system 
+
+sync; echo 1 > /proc/sys/vm/drop_cashes : clear the cashe
+
+sync; echo 2 > /proc/sys/vm/drop_cashes : to clear the buffer cashe
+
+sync; echo 3 > /proc/sys/vm/drop_cashes : to clear the swap 
+
+# vim 
+
+#!/bin/bash
+# clear buffe, swap, and cashe
+
+echo "echo 3 > /proc/sys/vm/drop_cashes"
+
+crontab -e
+
+* 2 * * * /root/clear.sh
+
+# swapoff -a : to off the swap partition 
+# swapon -a : to on the swap partition 
+
+
+ 

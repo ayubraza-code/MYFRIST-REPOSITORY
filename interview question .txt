@@ -1,0 +1,55 @@
+1. Name the several layers of Cloud Computing.:-
+
+IaaS - Infrastructure as a Service
+
+IaaS or Infrastructure as a Service refers to the hardware, network equipment and web hosting servers which web hosting companies rent out to consumers. The IaaS layer of Cloud Computing is comprised of all the hardware needed to make Cloud Computing possible. Used day in and day out by network architects (sometimes called NOC's) and web hosting professionals, the IaaS layer is the physical foundation of Cloud Computing which can be and is leased out to users to run their own Cloud based services.
+
+The IaaS layer of Cloud Computing is physical hardware. Regardless of what anyone tells you, the Cloud is based on physical computing hardware (servers, nodes, PDU's, blades, hypervisors, cooling gear etc.) stored in a data center (also called a DC) operated by network architects, network engineers and web hosting professionals/companies. The big take away here: the Cloud is physical and without the IaaS layer, both PaaS and SaaS would not be possible.
+
+
+PaaS - Platform as a Service
+
+PaaS or Platform as a Service refers to the middle layer of the Cloud used for development by web developers, programmers and coders. The PaaS layer of the Cloud is used by developers and programmers to create applications, programs, software and web tools. PaaS works by developers renting raw hardware from an IaaS provider which can then be used as the platform to build software, applications, programs and web tools.
+
+In most cases, developers will purchase the PaaS layer of the Cloud from infrastructure providers like RackSpace, Amazon EC2, Linode and Digital Ocean. The purchased infrastructure will come with pre-installled developer tools like Apache, MySQL, Ruby, LAMP Stack, Dokku and GitLab etc.
+
+Getting a bit more granular with PaaS, the majority of providers sell PaaS level servers to consumers on a per resource allocation. Whereas you might purchase a car with 255 horsepower, leather seats and heated review mirrors, developers will purchase a Cloud server with a specific allotment of RAM, Disk Space, CPU Cores and Bandwidth. A typical Cloud server might look like 4GB of RAM, 60GB of Disk Space, 4 CPU Cores and 8TB of Bandwidth.
+
+The big take away here: the PaaS layer of the Cloud is based on the IaaS layer of the Cloud and is used to build the highest layer of the Cloud, SaaS applications.
+
+SaaS - Software as a Service
+
+SaaS or Software as a Service is the top most layer of the Cloud. SaaS serves as the layer of the Cloud which the vast majority of consumers utilize. Built on top of both IaaS and PaaS, Software as a Service provides applications, programs, software and web tools to the public for free or for a price. Accessible via a computer, tablet or smartphone, the SaaS layer of the Cloud encompasses the largest and most accessible layer of Cloud Computing.
+
+Every time you use the Google Play Store, the App Store, Dropbox, Salesforce, Adobe Cloud Suite, Spotify or any other Cloud based software which is stored in a web server located in a data center halfway around the world, you are accessing the SaaS layer of the Cloud.
+
+As eluded to, the basic premise of SaaS is user friendly software accessed via a computing device of choice stored in a server the world away. A perfect example of SaaS is Microsoft Office 365. Without Microsoft Office 365, a company would be forced to:
+
+
+Purchase individual copies of software or software bundles driving up per seat cost
+Worry about per seat software upkeep
+Purchase new versions of software based on a per seat basis
+
+With SaaS enabled Microsoft Office 365:
+
+
+
+2. How to Check the Default Gateway? :-
+
+Ans : route -n
+	netstat -nr 
+
+ 3. What Is The Default Uid & Gid Of Root User? :-
+ 0 0 0 0
+
+
+4. How to Mount a windows ntfs partition on Linux? :- 
+
+ 5. What layer protocol is responsible for user and the application program support such as passwords, resource sharing, file transfer and network management? :-  
+
+7 Layers
+
+ 6. Which Command is used to check the kernel Version? :-  
+
+uname -a
+

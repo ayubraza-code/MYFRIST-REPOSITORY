@@ -1,0 +1,68 @@
+install the squid package
+
+# yum -y install squid
+
+# start the service 
+
+# add the port on firewall 
+
+firewall-cmd --permanent --add-port=3125/tcp
+
+reload the firewall
+
+# firwall-cmd --reload 
+
+add comment after line 14 
+
+acl localnet sr 192.168.0.2/24
+http_access allow localnet 
+
+add bad site list
+
+add badsite block
+acl badsites url_regex "/etc/squid/badsites.txt"
+http_access deny badsites
+
+user based authentication and specific range of ip address and need to install the http as well.
+
+# rpm -ql squid | grep ncsa_auth
+/usr/lib64/squid/basic_ncsa_auth
+/usr/share/main/main8/basic_ncsa_auth.8.gz
+
+Now set the password for user 
+
+# htpasswd -c /etc/squid/passwd user1
+new password
+re-type new password
+
+now go to confiugration file
+
+auth_param basic program /usr/lib64/squid/basic_ncsa_auth /et/squid/passwd
+acl ncsa proxy_auth REQUIRED
+http_access deny !ncsa
+
+then restart the service of squid server
+
+# firewall-cmd --permanent --add-service=squid
+# firewall-cmd --permanent --add-service=http
+# firewall-cmd --permanent --add-service=https
+# firewall-cmd --reload
+
+
+
+
+acl ip_allow src 192.168.0.9
+http_access deny ip_allow 
+httpd_access allow ip_allow 
+
+
+==============
+client end
+
+# export http_proxy=http://server name:3128
+# set | grep -i porxy
+
+
+
+
+ 

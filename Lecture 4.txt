@@ -1,0 +1,41 @@
+Allocate additinal permission 
+create partition, file system mount partition 
+create the swap partition 
+apply access control list on file and folder
+encypt file system
+compress file
+
+
+[root@server`]# who : to view the all created user except the root
+[root@server`]# cat /etc/shadow  : it will store encrypted password
+[root@server`]#  vi /etc/sudoers : : to check the all permission 
+[root@server`]# visudo: to modify the permission to specific user.
+[root@server`]# sudo cat /etc/shadow : to modify the permssion with specific and it will prompt to password.
+[root@server`]# mount : to check all type of the exisiting partition.
+[root@server`]#  fdisk  -l : To check all the partition and it will show whither it in used or not.
+[root@server`]# cd /dev : To view the all devices 
+[r oot@server`]#  ls : to view the all device 
+[root@server`]#  fdisk /dev/sdb : to make the partition 
+[root@server`]#  then I will show you all information of partition 
+[root@server`]# p : it will show you unsed space of partition 
+[root@server`]# n: 
+[root@server`]# partprobe  : to save the partition 
+[root@server`]#    fdisk -l : to view the new created partition 
+[root@server`]# mkfs -t ext4 : to make the system file 
+[root@server`]# tune2fs /dev/sdb1 : to check the layout of partition 
+[root@server`]# tune2fs /dev/sdb1 more : 
+[root@server`]# man fs : to check details of file system.
+[root@server`]# fsck : to check damage file system and make sure partition in unmount codintion otherwise lose the data
+[root@server`]# mkdir /test
+[root@server`]# mount -t ext4 /dev/sdb1 /test
+[root@server`]# cd /test/
+lost+found
+[root@server`]# ls 
+[root@server`]# df -ah : to view the mount partition 
+[root@server`]# vi /etc/fstab : to presist the changed the afer reboot the system
+[root@server`]# free : to check the Ram memory
+[root@server`]# fdisk /dev/sdb1 : to check the create mount partition 
+[root@server`]# p : to view the complete information of created partition 
+[root@server`]# n : to create the new partition 
+[root@server`]# t : 2 82 to creat the 
+[root@server`]# mkswap -L newswap /dev/sdb2  

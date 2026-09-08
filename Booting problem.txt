@@ -1,0 +1,73 @@
+1.initramfs is missing and there is no any error message.
+
+Reboot the system in rescuse mode.
+
+follow the all proccess to reboot the system in rescue mode. 
+
+once reboot the system in rescue mode it will mount file system in chroot /sysimage 
+
+# df -ah : you will get all the mounted file system file under chroot /sysimage.
+
+# cd /mnt/sysimage/boot
+# dracute -f initramfs-2.6.12 
+# dracute -f initramfs-$(uname -r).img initramf
+
+# chroot /mnt/sysimage : then it will mount the file system in orignal format 
+
+# df -ah
+
+# uname -r : to get the kernal version 
+
+# dracute -f initramfs-2.6.364.img 2.632.3 x86_64 
+
+=====
+
+Grub.conf is missing
+
+# Reboot the system in rescue mode and follow all the proccess to inorder to reboot the system in rescue mode.
+
+then you will get bash prompt.
+
+bash-4.1# df -ah : then you all file system mounted on /mnt/sysimage
+
+# chroot /mnt/sysimage : it w
+
+# cd /boot 
+# ls -ltr : it will list all file under boot 
+# scp /boot/grub.conf root@192.168.0.1:/boot/grub.conf
+
+
+MBR is missing 
+
+# dd if=/dev/zero of=/dev/sda bs=256 count=1 : removing the MBR 
+
+
+
+follow the all proccess to reboot the system in rescue mode. 
+
+once reboot the system in rescue mode it will mount file system in chroot /sysimage 
+
+# df -ah : you will get all the mounted file system file under chroot /sysimage.
+
+# chroot /mnt/sysimage/
+
+# grub-install /dev/sda : install the device successfully.
+
+# grub> type the grub 
+
+# root (hd0,0) primary partition  
+# root (hd0,1) secondary partition 
+
+# setup (hd0,0)  
+
+# exit 
+# exit 
+
+ 
+
+
+
+
+    
+
+

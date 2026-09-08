@@ -1,0 +1,59 @@
+#systemd-analyze : it will display the system related start up time and shutdown time.
+
+# systemd-analyze blame: it will display the service taken time.
+
+# journalctl : it will display all logs 
+
+# journalctl -n 10 : it short last 10 lines
+
+# journalctl -p err : it wil display the only error message 
+
+# journalctl -p deubg : it will display dubugg messages
+
+# journalctl -p crit : it will display the crital messsage 
+
+# journalctl -p alert : it will display the alert message 
+
+# Journalctl -p notice : it will display the notice message
+
+# journatlctl -p emerg : it will display the emergancy message 
+
+# Journalctl -o verbose : it will display the details output.
+
+# journalctl -o export : it will convert the output into the binary to transfer it over the lan and wan 
+
+# Journalctl -o json : it will convert into jason format 
+
+# man  journalctl 
+
+# journalctl -b : it will display the boot logs 
+
+# journalctl --since today : it will display the by day 
+
+# Journalctl _SYSTEM_UNIT=sshd.service : It will display the ssh related logs 
+
+# ll /run/log/journal : it will display journal log location 
+
+# then you can create the folder and save it into /var/log/journal 
+
+# mkdir -p /var/log/journal 
+
+# chown root.systemd-journal /var/log/journal/ : to change the ownership 
+
+# timedatectl : to check the current time and date of system.
+
+# timedatectl list-timezones: it will all timezone in the world.
+
+# timedatectl set-timezone Asia/Kolkata : it will set the timezone 
+
+# timedatectl set-ntp true : it will set time and date through ntp server 
+
+and you can specify the ntp server ip address into /etc/chrony.conf file 
+
+# ntp server managed by chronyd service 
+
+# chronyc sources -v : it will display the ntp server ip address 
+
+
+
+

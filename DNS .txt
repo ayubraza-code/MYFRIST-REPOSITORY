@@ -1,0 +1,35 @@
+install the package like bind
+
+then go to /etc/named.conf and make the following changes
+
+zone "itbrains.com" IN {
+	type master;
+	file "itbrains.com";
+	allow-update { none; };
+};
+
+:save and quite
+
+then now create the zone file under /var/named folder
+
+vi itbrains.com
+
+$TTL 60
+
+@	IN SOA itbrains.com. dns-admin.itbrains.com. (
+
+	201204  ; serail
+	1D 	; refresh
+	1H	; retry
+	1W	; expire
+	3H }	; minimum
+
+@ 	IN	NS	server.itbrains.com
+
+server	IN	A	192.168.2.211
+
+: save and exit
+
+then restart the service (named)
+
+ 

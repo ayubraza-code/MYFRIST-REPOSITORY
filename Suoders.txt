@@ -1,0 +1,39 @@
+Sudo : To give the permission particular user 
+
+vi /etc/sudoers : To open the confiruation file of sudo  	 
+but there is not error check 
+
+visudo : to change the permission with error message
+but cant open this same file with different file.
+
+## root 	ALL=(ALL)	ALL
+## ayub	ALL=(ALL)  	NOPASSWD: 			
+##	Host list -	Particular user previldge - to run the all 	command (if you want set the particular command then have to add the command source file and you can check the command source file by command of which useradd
+
+ 
+: set nu open the file by name line
+
+Login with particualr user but run any command of that user we need to add the sudo then command but its' valid for only 5 minutes.
+
+sudo fdisk -l : to check the output of fdisk 
+
+visudo
+
+/usr/sbin/useradd, !/usr/sbin/userdel to exculd the command
+
+# sudo -l : to check all given command for sudo user.
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+

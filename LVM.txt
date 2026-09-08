@@ -1,0 +1,266 @@
+ayub
+size of chunk 4MB in LVM
+
+  
+
+small computer system interface : SCSI 
+Block special file
+
+# fdisk -l : to check the partion of HDD
+# file /dev/sda : to check the 
+# echo " - - -" > /sys/class/scsi_host/host0/scan : after add the addition HDD space need to restart the service to add the partion add HDD
+
+# partx /dev/sdb : to recognaize the partion into Kernal
+
+=================================
+
+Logical Volume Manager 
+
+# pvcreate /dev/sdb5 : to create the LVM
+# pvs : to display the LVM 
+# pvdisplay : display in the LVM in details
+# vgcreate vg786 /dev/sdb5 : to marg the partion in LVM
+# vgs : to display marged the partion LVM
+# vgdisplay : to dipaly the marged the partion LVM
+# lvcreate -L 100M  -n lv786 vg786 : to create the new LVM from createt the LVM
+# lvs :
+# lvdisplay :
+# mkfs.ext4 /dev/vg786/lv786 : to format the created the LVM
+# mount /dev/vg786/lv786 /mnt : to mount the LVM
+# df -h 
+# lvextend -L 100M /dev/vg786/lv786 : to extend the LVM 
+# lvs 
+# lvdisplaylv
+# resize2fs /dev/vg786/lv786 : to formated the resized partion with LVM
+
+# vgchange -an /dev/vg786
+# lvchange -an /dev/lv786
+
+# pvcreate /dev/sda6 : to create the new physical vl if it get full 
+
+# vgextend vg786 /dev/sda6
+# lvremove /dev/vg786/lv786
+# lvs, lvdispaly
+# vgremove /dev/vg786/lv786
+# vgs vgdisplay 
+# pvremove /dev/sdbb5
+
+============================================================================
+UrduiT Academy 
+
+# Pvcreate /dev/sad : to add the drive in physicaly volume  
+# pvcreate /dev/sdb : to add the second drive in physical volume 
+
+#vgcreate -s 5M vgtest_vg /dev/sda : to create the vg with PE
+
+# Vgcreate vg_test /dev/sda /dev/sdb : add the both phyiscal drive in volume group 
+# Lvcreate -L 2500BM -n lv_test vg_test 
+        lenght        Name 
+# mkfs.ext4 /dev/vg_test/lv_test 
+# mkdir /newdata : to make the directory mount the LVM
+# mount -t ext4 /dev/vg_test/lv_test /newdata : mount the LVM on created directory
+# vi /etc/fstab : to make the entry mounted volume drive in configuration file 
+/dev/vg_test/lv_test 	/newdata 		ext4		default 	0	0
+# cd /newdata : enter the created directory and create a file 
+# newdata} touch file.txt
+# lvextend -L +1G /dev/vg_test/lv_test  
+# resize2fs -/dev/vg_test/lv_test : to resize the LVM
+# df -h : to listed the changes after made 
+# umount /newdata : unmount the mounted dir before reduce the LVM
+# fsck -f /dev/vg_test/lv_test : after mount the dir there need to run fsck 
+
+# lvreduce --resizefs -L -64M /dev/vg_name/lv_name : redue the size of LVM 
+ # Yes
+ # mount -t ext4 /dev/vg_test/lv_test /newdata/ : mount the same dir on same location 
+ # df -ah : to view the output of previous command 
+ # system-config-lvm : to check the LVM GGUI   
+ # yum install system-config-lvm : install lvm through yum
+ # cp /etc/hosts /newdata : to copy data before configure the lvmsnapshot 
+ # ls /newdata : to check to copied data in particular dir 
+ # mkdir /testsnap : to create the dir for lvm snapshort 
+ # Lvcreate -L 200M -s -n lvmsnapshot /dev/vg_test/lv_test : to create the snapshot of lvm
+ # lvs : to check the ouput of previous command 
+ # cd /newdata : to enter the dir for delete the file from here.
+ # Newdata] rm -rf hosts
+ # Newdata] ls : to view dir after deleted the host file
+ # mount -t ext4 /dev/vg_test/lvmsnapshot /testsnap : mount lvmsnapshot on snapshort dir 
+ # cd /testsnap : to enter the lvmsnapshot dir and over ther you can retirve the deleted data 
+ # umount /testsnap : you unmount lvmsnapshot dir 
+ # lvmremove 
+  
+# hdparm --fibmap bigfile.txt | md5sum: to run check sum on particular file.
+
+# md5sum bigfile.txt : to check the correct check sum.
+
+# Xfs_grow /lvdata : to grow the file system after extended.
+
+# lvresize -r -L +50M /dev/VGONE/LVONE : to extend the file system without grow the mount point.
+
+# lvresize -r -L +100 /dev/VGONE/LVONE : to physical extend.
+
+# vgs -o +lv_size,lv_name : to check the vg space.
+
+
+
+===========
+How to rename volume Group ? can we rename the VG on fly ? 
+
+Ans: # lvrename Volu_Group_Name  Old_log_vol_name new_log_vol_name
+
+# vgrename old_vol_group_name new_vol_group_name
+
+# vgrename VolGroup NewGroup
+  Volume group "VolGroup" successfully renamed to "NewGroup"
+
+How many volume groups can be created in Linux ?
+Answer :256. 
+I feel this question is unnecessary and In day to day operation,you will never reach this limit.
+
+I feel that the below interview questions can  help you to find the right candidate.
+This articles just covers the LVM part.
+
+1.Is it possible to increase the logical volume on fly ? 
+Answer: Yes.We can increase the logical volume without umount it. 
+
+2.How to reduce the logical volume ? is it possible to reduce on fly ?
+Answer: No.You can’t reduce the logical volume on fly. Here is the steps to reduce the logical volume on redhat Linux.
+
+   Un-mount the filesystem
+   Run e2fsck on the volume device
+   Reduce the Filesystem.(resize2fs) 
+   Reduce the logical Volume(lvreduce)
+   Mount the filesystem back for production.
+ The detailed step by step guide is available here.
+
+3.How to do you scan the new LUN or disk for LVM  physical volume ?
+Answer:Use “pvscan” to scan existing physical volume from newly connected SAN or DISKS.
+
+4.How to scan disks for existing volume group ? 
+Answer:Use “vgscan” to scan existing volume group from newly connected SAN or DISKS.
+But you should use “pvscan” prior to executing this command.
+
+5.How to scan a logical volume from exising volume group? 
+Answer: lvscan
+
+6.How to stop the logical volume ? or deactivate the logical volume ?
+Answer: “lvchange -an /dev/vg_name/lv_name” 
+
+7.How to activated the logical volume which in deactivated state ?
+Answer: “lvchange -ay /dev/vg_name/lv_name” .
+
+8.How to disable the volume group ? or Deactivate the volume group ?
+Answer:”vgchange -an volume_group_name” .
+
+9.How to enable the volume group ? or Activate the volume group ?
+Answer:”vgchange -ay volume_group_name” .
+
+10.How do you find that what are the disks are used for  logical volume mirroring ? 
+Answer: use “lvs -a -o +devices” 
+
+11. What are steps to perform in order to increase the logical volume on fly ? 
+Answer:
+
+      Extend the logical volume
+      Increase the Filesystem size
+      Verify the status using df command or lvs command.
+12.How to list the imported volume groups ?
+Answer: Use “vgs” command to display the imported volume group.
+
+13.How to list the available logical volumes on the system?
+Answer: Use “lvs” command to list the available logical volumes on the system.
+
+14.How to list the available physical volumes in LVM?
+Answer: Use “pvs” command to list the available physical volumes.
+
+15.How to see the detailed volume group information ?
+Answer: Use “vgdisplay  vg_name”
+
+16.How to see the detailed logical volume information ?
+Answer: Use “lvdisplay  /dev/vg_name/lv_name”
+
+17.How to see the detailed physical volume information ?
+Answer: Use “pvdisplay /dev/disk_name”    Ex: pvdisplay /dev/sde
+
+18.How to rename volume Group ? can we rename the VG on fly ? 
+Answer:Yes.Its possible to rename the volume group on fly.But the mounted volumes will not reflect the same unless you re-mount the volume with new VG name.
+Need to update the /etc/fstab with new VG name to mount the volumes across the system reboot.
+
+19.How to take a LVM configuration backup ?
+Answer:Use “vgcfgbackup vg_name” to take the latest configuration backup of volume group.The default volume group backup location is “/etc/lvm/backup” .
+Refer:https://www.unixarena.com/2013/08/linux-lvm-volume-group-operations.html
+
+How to re-create the device files for LVM volumes ?
+Answer:Run “vgmknodes” to recreate the LVM devices files.
+
+21.What is lvmdump ? 
+Answer: “lvmdump” is tool for LVM2 to collect the various information for diagnostic purposes.By default, it creates a tarball suitable for submission along with a problem report
+
+22.How to replace the failed hard disk in LVM ? 
+
+23.How to create a mirrored logical volume ? 
+
+24.How to create a striped Logical volume ? 
+
+25.How to convert the linear volume to mirror volume ?
+
+==============================
+
+Deleted LVM and VG restoration with metadata 
+
+umount the lvm monting point and removed the lvm
+
+# lvremove /dev/vg_test/lv_test
+then go to cd /etc/lvm/backup and you will find the your lvm 
+
+if you remove the lv then metadata is not found 
+
+if you go to /etc/lvm/archive dir then all created and modified lvm
+
+and also take the backup of lvm vgcfgbackup and default it will create backup in /etc/lvm/backup
+
+# vgcfgrestore --list vg name : It will show you all configuration file and select the particular lv name which is removed 
+
+# vgcfgrestore -f /etc/lvm/archive/vg_test_00028 vg_test
+
+# vgchange -ay vg_test : to active the vg 
+# vgchange -ay /dev/vg_test-lv_test
+ 
+
+
+
+lynis  
+
+bento access : ban unathroized access 
+
+nrc in nagios 
+script customize the 
+
+
+
+
+  
+ 
+ 
+ 				
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

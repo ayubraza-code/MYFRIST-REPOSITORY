@@ -1,0 +1,30 @@
+Alais : short cut
+
+#alais   a="ls -l" : to creat the short cut of ls -l
+#alais  c="cat /etc/passwd" 
+# alias c : to to view the created short cut.
+#unalias command name : to remove the short cut 
+# vi /etc/bashrc : to save the command permanetly 
+# . etc/bashrc : to run the exc the command with restart the computer
+# vi /home/user1/.bashrc : to make alias for particular user.
+
+
+Veribles 
+
+# env: to check the system veribel
+# echo $verible name : to check the value of verible
+# ABC=AYUB : to make the verible
+#echo $AYUB : to check the created the veribel
+# . /etc/profiel : to make the verible permanent
+#  vi /home/user1/.bash_profie: to make the veribel for particular user.
+# vi abce : to create the file with text
+# grep ravi abcd : to find the paricualr word from created file
+# grep -i ravi abcd: to find the case sentive whether it is small letter or capital latter.
+# grep -v file abcd : to exculd the particular word 
+# grep user1 /etc/passwd > sd1 : to search the partilcular word and put the output in different file.
+# wc abcde: to check the word count of particular file.
+c# wc -l abcd : to check the particular line
+# mv quite .quite : to hide the paticular file.
+# Alt+tab : to view the starup files 
+
+

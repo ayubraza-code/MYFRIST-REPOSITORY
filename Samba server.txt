@@ -1,0 +1,87 @@
+SAMBA Server
+===========================
+
+Package : samba 
+	: samba client : 
+	: samba-common : 
+	: samba-doc : 
+	 : samba-swat : for GUI
+	: samba-winbind : this Package the installed for AD authentication to windows to Linux 
+	: 
+
+Note : if you want install the all those Package run the following command # yum install samba*
+
+open directory server for linux : open LDAP 
+
+
+findsmb : 
+
+Samba port Number : 137, Netbios  
+138, UDP 
+139, 445 
+Samba service name : smb : FOR browsering server
+
+nmb : for netbios service
+
+# useradd smbuser : add the smba user 
+# smbpasswd -a smbsuer : set the password of smba user 
+ New password
+retype the password
+
+# pdbedit -L : show the created smb user
+
+# vi /etc/samba/smb.conf
+
+# smbclient -L localhost - U smbuser : to check the smba sharing from Linux machine for Linux server.
+sy
+# vi /etc/samba/smb.conf : to check the samba configruation file and check the line number of 74 for workgroup and uncomment tht last line 
+
+# mkdir /smb: to create the the dir psnc
+# mount -t cifs -o username=domainname/username/ password=password //192.168.0.10 /smb
+
+# nmblook up: 
+
+
+ 
+
+
+
+mount -t cifs //192.168.56.16/ 
+
+# smbclient -U administrator //192.168.0.7/d$ : to access the windows from linux 
+
+# rdesktop -f -a 16 192.168.0.7 : to access
+of remote desktop
+
+# smbget -u administrator smb://192.168.0.7/foldername/filename : to download the any file from windows to linux
+
+# smbtar -s 192.168.0.7 -x linux -u admin -t linux.tar -p ashraf@7
+  
+#smbtar -s 192.168.0.7 -x linux -u admin -t linux.tar -p ashraf@7 -v : to check any error message with verbos format
+ 
+# tar -tvf hello.tar : to check tar file 
+
+
+
+# chcon -t samba_share_t /software
+ 
+# smbclinet //192.168.0.7/software -U samba1 : to access the samba shared folder on linux 
+
+smbstatus : to check how many users connected 
+
+testparm -s /etc/samba/smb.conf : to check the configuration file is correct
+
+
+
+
+
+
+=====
+
+password expire : password reset 
+access deny : chekc th configureation 
+firewall service 
+chmode -r 755 
+chown -r root: /home/
+
+/data1/project/jamal/ 

@@ -1,0 +1,31 @@
+Link 
+soft link 
+Hard Link 
+
+===================================
+# Ln -s 	source file 		link name : soft link
+# ln 	source file 		link name : hard link 
+
+# ls - li : to check the hard link file from inodes 
+# ls -li fine name "
+
+-------------------------------------------
+
+Tar to use for backup
+
+Disk uses 
+
+# du -sh file name and directroy : to view the size of file and directory 
+
+creat verboes file 	
+# tar -cvf new file name.tart /var : to backup of particular file and directory 
+
+# tar -tvf filename.tar : to view the backuped filed and directory 
+
+# tar -tvf filename.tar | less : to view the bacuped file by line by line.
+
+# tar -xvf xuyz.tar -C dhanbad : to extract backuped filed  on particular location like directory 
+
+# gzip file name : to zip the file and directory 
+# gunzip : to unzip the file and directory 
+# bzip2 file name : to 

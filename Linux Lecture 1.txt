@@ -1,0 +1,39 @@
+Lecture 1
+===============
+[root@server`]#  vim/etc/profie: to view the profie of particular user.
+[root@server`]#  /etc/profile.d : to make the change the in profie.d
+[root@server`]# vi.bash_profel : it run the home directoy and modify the enviroment varaible.
+[root@server`]# vi .bashrc : it runs under local and set local varaible and command
+[root@server`]# vi /etc/bashrc
+[root@server`]# useradd ayub: to add the user : user is not active untill unless password was not set 
+[root@server`]# ls /home: to view the user home directory
+[root@server`]# userdel -r ayub: to remove the user directory 
+[root@server`]# useradd asim
+[root@server`]# useradd -c "Naseem" naseem
+[root@server`]# useradd -s /bin/tcsh ayub : to provide the different login shell except the defualt.
+[root@server`]# mkdir /home/admin : to provide the different home directory except the defualt.
+[root@server`]# useradd -c "Ayub" -d /home/admin/ayub ayub
+[root@server`]# ls /home/admin : to view the home directory except the defualt.
+[root@server`]# usermod -c "Asim Khan" asim: to modify the user name.
+[root@server`]# useradd -p 88qw321 alam
+[root@server`]# su - alam
+[root@server`]# passwd : to change the password
+[root@server`]# passwd alam
+[root@server`]# passwd -l alam : to locke the particular user.
+[root@server`]# passwrd -u alam : to unlock the particular user.
+[root@server`]# chage -M 90 user1 : to set the password age.
+[root@server`]# chage -w 3 user1: to set the warrning for change the password
+[root@server`]# chage -E 2015-24-08 user1 : to user login expiry date
+[root@server`]# chage -l user1 :to view the all details of password information.
+[root@server`]# less /etc/passwd: to view all the details of password information.
+[root@server`]#  less /etc/shadow : to view all the encrypitted passwords
+[root@server`]# less /etc/group : to view the information of group
+[root@server`]# less /etc/gshadow : to view the password of specific group which is set for particular user on the group.
+[root@server`]# man ls: to get the help of particular word and you can filter the particular word on the man page. /word
+[root@server`]# /usr/share/doc : to view the all other information for documentation 
+[root@server`]# for more ifnormation to visit www.centos.org www.fedorforums.org www.linuxformus.org
+[root@server`]# reboot : to restart the machine with normal user
+[root@server`]# init 6 : to restart the machine with admin
+[root@server`]# shutdown -r +5  : to shutdown the machine at sepecific time.
+[root@server`]# shutdown -c : to cancel the shutdown 
+[root@server`]# shutdown -h 22:00 " System shall not be after 10PM" : to set the specific time to shutdown the machine with warrning message.
